@@ -66,4 +66,4 @@ Generate the manifests of the objects based on the [kubebuilder markers](https:/
 ---
 ### Kubebuilder commands
 
-Syngit embeds the commands provided by Kubebuilder. Therefore, you can contribute using the [kubebuilder book](https://https://book.kubebuilder.io/).
+Syngit embeds the commands provided by Kubebuilder. Therefore, you can contribute using the [kubebuilder book](https://book.kubebuilder.io/).
