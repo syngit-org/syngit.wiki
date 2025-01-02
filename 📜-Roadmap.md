@@ -26,7 +26,7 @@ All the points are listed in the priority order (top is the most important).
 ## 2025/01
 
 - [x] RBAC checking when referencing a `Secret` in a `RemoteUser`
-- [ ] RBAC checking when referencing `RemoteUser` in a `RemoteUserBinding`
+- [x] RBAC checking when referencing `RemoteUser` in a `RemoteUserBinding`
 - [ ] Add helm dependency to cert-manager
 - [ ] Add labels & annotation to the auto-generated `RemoteUserBinding` to inform that it is managed by syngit
 - [ ] Ability to choose the git push error default behavior
@@ -51,6 +51,7 @@ All the points are listed in the priority order (top is the most important).
 ## 2025/05
 
 - [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
+- [ ] Initiate the `remotesyncer-from-git` project: a cli that get the data from the git repo to output a `RemoteSyncer` that the exact same resources
 
 ## 2025/06
 
