@@ -19,7 +19,7 @@ The [🔧 Resources-Definition](🔧-Resources-Definition) documentation explain
 
 The [🙌 Default profiles](🙌-Default-Profiles) documentation provides some basic default `RemoteSyncer` & `excludedFields` configurations.
 
-The [🌌 External providers](🌌-External-providers) documentation explains the usage of the different git platform providers.
+The [🌍 External providers](🌍-External-providers) documentation explains the usage of the different git platform providers.
 
 ## Architecture
 
