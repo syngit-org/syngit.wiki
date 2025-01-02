@@ -62,3 +62,8 @@ Generate the manifests of the objects based on the [kubebuilder markers](https:/
 #### `make docker-build`: Build the docker image
 
 #### `make kind-load-image`: Load the local docker image in the kind cluster
+
+---
+### Kubebuilder commands
+
+Syngit embeds the commands provided by Kubebuilder. Therefore, you can contribute using the [kubebuilder book](https://https://book.kubebuilder.io/).
