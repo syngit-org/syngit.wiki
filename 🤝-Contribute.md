@@ -68,7 +68,7 @@ Also, the `make deploy-all` command has deployed a new kind cluster that you can
 
 ### Syngit architecture
 
-In order to properly add or modify the logic, you can follow the Issue's instructions and look for the [🏗 Architecture](🏗-Architecture) documentation.
+In order to properly add or modify the logic, you can follow the Issue's instructions and look for the [🏗️ Architecture](🏗️-Architecture) documentation.
 
 ## Use github actions
 
