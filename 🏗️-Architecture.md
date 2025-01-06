@@ -1,9 +1,8 @@
 ## Summary
 - [**The operator configuration**](#the-operator-configuration)
-  - [*CRDs*](#crds)
-    - [RemoteUser](#remoteuser)
-    - [RemoteUserBinding](#remoteuserbinding)
-    - [RemoteSyncer](#remotesyncer)
+  - [*RemoteUser*](#remoteuser)
+  - [*RemoteUserBinding*](#remoteuserbinding)
+  - [*RemoteSyncer*](#remotesyncer)
 - [**The webhooks**](#the-webhooks)
   - [*Validation webhooks*](#validation-webhooks)
   - [*User association webhook*](#user-association-webhook)
