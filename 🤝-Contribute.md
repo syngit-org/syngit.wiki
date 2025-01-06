@@ -17,10 +17,6 @@ syngit uses GitHub to manage reviews of pull requests.
 ## Summary
 - [**Prerequisites**](#Prerequisites)
 - [**Steps to Contribute**](#Steps-to-Contribute)
-  - [*Run dev env*](#Run-dev-env)
-  - [*Cleanup dev env*](#Cleanup-dev-env)
-  - [*Levels of deployment*](#Levels-of-deployment)
-  - [*Syngit architecture*](#Syngit-architecture)
 - [**Test your changes**](#Test-your-changes)
   - [*Run the tests*](#Run-the-tests)
   - [*Create new tests*](#Create-new-tests)
