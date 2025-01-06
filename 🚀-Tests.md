@@ -6,8 +6,8 @@ Theses tests are located in [`test/e2e/syngit`](https://github.com/syngit-org/sy
 
 ### Environment setup
 
-The e2e tests are configured to automatically create a full production-like environment. The initial setup embeds:
-1. `cert-manager`: for syngit webhooks
+Before launching the test, we ensure the dev environment is correclty installed:
+1. Webhooks certs created on the flight
 2. **Two** `gitea` platforms: for testing different multi-tenancy
 
 ### Fast e2e check
