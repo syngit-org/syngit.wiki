@@ -1,12 +1,8 @@
 This documentation explains how the tests are made and how to quickly create new ones. Syngit embeds two types of tests: the controllers tests and the end-to-end tests.
 
-## Controller tests
-
-Theses tests are located in [`internal/controller`](https://github.com/syngit-org/syngit/tree/main/internal/controller). They are very basic and aims to only check for good creation of the objects with a default configuration. These tests are not aimed to be developed because we cannot fully use the objects since they are closely related to a remote git server.
-
 ## End-to-end tests
 
-Theses tests are located in [`test/e2e/syngit`](https://github.com/syngit-org/syngit/tree/main/test/e2e/syngit). They are aimed to cover the most use cases as possible.
+Theses tests are located in [`test/e2e/syngit`](https://github.com/syngit-org/syngit/tree/main/test/e2e/syngit). They follow the "behavior driven" paradigm and are aimed to cover the most use cases as possible.
 
 ### Environment setup
 
@@ -83,3 +79,27 @@ exists, err := IsObjectInRepo(*repo, cm)
 ```
 
 If you want to check if an object is present in a repo, please ensure that the `TypeMeta` is specified (see the `.KAs()` example above).
+
+## Build & deploy tests
+
+Theses tests are located in [`test/e2e/syngit`](https://github.com/syngit-org/syngit/tree/main/test/e2e/build). They are aimed to test the docker build and the deployment using Kustomize. Then, a check is done by creating a `RemoteSyncer` and an interception test to validate that webhooks work well.
+
+## Helm chart install
+
+It creates a full production-like environment. Theses tests are located in [`test/e2e/syngit`](https://github.com/syngit-org/syngit/tree/main/test/e2e/helm/chart-install). They are aimed to test the chart installation. Then, a check is done by creating a `RemoteSyncer` and an interception test to validate that webhooks work well.
+
+This embeds the installation of:
+1. `prometheus`
+2. `cert-manager`: for syngit webhooks
+
+## Helm chart upgrade
+
+It creates a full production-like environment. Theses tests are located in [`test/e2e/syngit`](https://github.com/syngit-org/syngit/tree/main/test/e2e/helm/chart-upgrade). They are aimed to test the chart upgrade. Then, a check is done by creating a `RemoteSyncer` and an interception test to validate that webhooks work well.
+
+This embeds the installation of:
+1. `prometheus`
+2. `cert-manager`: for syngit webhooks
+
+## Controller tests
+
+Theses tests are located in [`internal/controller`](https://github.com/syngit-org/syngit/tree/main/internal/controller). They are very basic and aims to only check for good creation of the objects with a default configuration. These tests are not aimed to be developed because we cannot fully use the objects since they are closely related to a remote git server.
