@@ -19,16 +19,18 @@ syngit uses GitHub to manage reviews of pull requests.
 - [**Steps to Contribute**](#Steps-to-Contribute)
   - [*Run dev env*](#Run-dev-env)
   - [*Cleanup dev env*](#Cleanup-dev-env)
+  - [*Levels of deployment*](#Levels-of-deployment)
   - [*Syngit architecture*](#Syngit-architecture)
+- [**Test your changes**](#Test-your-changes)
+  - [*Run the tests*](#Run-the-tests)
+  - [*Create new tests*](#Create-new-tests)
 - [**Use github actions**](#Use-github-actions)
 - [**Switch to a new crd api version**](#Switch-to-a-new-crd-api-version)
   - [*"Disable" the previous version*](#Disable-the-previous-version)
   - [*Conversion webhooks*](#Conversion-webhooks)
   - [*Update the controllers & tests default package*](#Update-the-controllers--tests-default-package)
 - [**Create a new helm chart release**](#Create-a-new-helm-chart-release)
-- [**Test your changes**](#Test-your-changes)
-  - [*Run the tests*](#Run-the-tests)
-  - [*Create new tests*](#Create-new-tests)
+- [**Helm chart deployment**](#Helm-chart-deployment)
   - [*Helm chart upgrade manual end-to-end test*](#Helm-chart-upgrade-manual-end-to-end-test)
   - [*Helm chart installation on a local cluster*](#Helm-chart-installation-on-a-local-cluster)
   - [*Helm chart installation on an external cluster using your fork*](#Helm-chart-installation-on-an-external-cluster-using-your-fork)
@@ -48,12 +50,12 @@ syngit uses GitHub to manage reviews of pull requests.
 
 Should you wish to work on an issue, please claim it first by commenting on the GitHub issue that you want to work on it. This is to prevent duplicated efforts from contributors on the same issue.
 
-To quickly run the controller's code, please run the following command `make run`. This command allows you to test the reconciling logic. It launches the controller logic in the shell. Most of the code logic works just by running this command.
+To quickly run the controller's code, please run the following command:
 
-However, if you want to work on the objects validating webhooks, then the above command is not sufficient. You need to deploy your controller in a Pod in your cluster. To do so, run this command :
 ```bash
-make deploy-all
+make run
 ```
+This command allows you to test the reconciling logic and the webhooks. It launches the controller logic in the shell.
 
 Then, you can watch the controller's pods logs in the `syngit` namespace.
 
@@ -61,14 +63,55 @@ Then, you can watch the controller's pods logs in the `syngit` namespace.
 
 To fully undeploy this dev environment, run the following command:
 ```bash
-make undeploy-all
+make cleanup-run
 ```
 
-Also, the `make deploy-all` command has deployed a new kind cluster that you can delete `kind delete syngit-dev-cluster` (the one declared as the `DEV_CLUSTER` variable in the `Makefile`). More information in the [💻 Commands](💻-Commands) page.
+### Levels of deployment
+
+There a 3 levels of deployment/testing:
+1. `make run`: Run the manager in the shell.
+
+Should be used if you only changed the code.
+
+2. `make deploy`: Deploy using Kustomize. Run the manager in a Pod.
+
+Should be used if you changed the api declaration of the objects (in Go) or if you changed resources of the [config/](https://github.com/syngit-org/syngit/tree/main/config) folder.
+
+3. `make chart-install`: Deploy using Helm. Run the manager in a Pod.
+
+Should be used if you changed the template of the chart.
 
 ### Syngit architecture
 
 In order to properly add or modify the logic, you can follow the Issue's instructions and look for the [🏗️ Architecture](🏗️-Architecture) documentation.
+
+## Test your changes
+
+### Run the tests
+
+Run `make test` to run all the tests.
+
+- `make test-e2e`: Test the code logic using the "behavior driven tests" paradigm
+
+Deploys 2 sample gitea platforms. Runs all the scenarios by launching the controller using `go test`. A coverage is performed.
+
+- `make test-build-deploy`: Test k8s resources definition
+
+Runs `make deploy` and test basic scenarios involving webhooks.
+
+- `make test-chart-install`: Test the chart installation
+
+Runs `make chart-install` and test basic scenarios involving webhooks.
+
+- `make test-chart-upgrade`: Test the chart upgrade
+
+Install the chart in the version above the latest one. Runs `make chart-upgrade`.
+
+For the end-to-end tests, it is assumed that the cluster already exists with the name: `syngit-dev-cluster` (`kind create cluster --name syngit-dev-cluster`). The end-to-end tests are be done on a syngit helm installation. It builds the docker image of the controller and use it as a helm value parameter. The installed chart is the latest available **in the repository** (it does not pull the chart from internet but install from the local path instead).
+
+### Create new tests
+
+To create new tests, please refer to this page: [🚀 Tests](https://github.com/syngit-org/syngit/wiki/🚀-Tests)
 
 ## Use github actions
 
@@ -141,19 +184,7 @@ Then, create the Helm chart:
 4. Copy the YAML output of each crd (`k get crd remoteusers.syngit.syngit.io -oyaml`) and paste them under the `templates/crd` folder. Don't forget to exclude the `status` and add the cert-manager helm template in the `annotations` and the `spec.conversion` field.
 5. Copy the generated webhooks from `config/webhook/manifests.yaml` and paste it in the `template/webhook/webhook.yaml`.
 
-## Test your changes
-
-### Run the tests
-
-Run `make test` to run the controllers tests. Then, run `make test-e2e` to run the end-to-end tests.
-
-The controllers tests are done using `go test`. Which means that it will run faster than e2e (like a `go run`) and it can perform coverage checks. Unfortunately, syngit highly depends on an external git platform, thus the end-to-end tests are prefered.
-
-For the end-to-end tests, it is assumed that the cluster already exists with the name: `syngit-dev-cluster` (`kind create cluster --name syngit-dev-cluster`). The end-to-end tests are be done on a syngit helm installation. It builds the docker image of the controller and use it as a helm value parameter. The installed chart is the latest available **in the repository** (it does not pull the chart from internet but install from the local path instead).
-
-### Create new tests
-
-To create new tests, please refer to this page: [🚀 Tests](https://github.com/syngit-org/syngit/wiki/🚀-Tests)
+## Helm chart deployment
 
 ### Helm chart upgrade manual end-to-end test
 
