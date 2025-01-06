@@ -29,11 +29,11 @@ syngit uses GitHub to manage reviews of pull requests.
   - [*"Disable" the previous version*](#Disable-the-previous-version)
   - [*Conversion webhooks*](#Conversion-webhooks)
   - [*Update the controllers & tests default package*](#Update-the-controllers--tests-default-package)
-- [**Create a new helm chart release**](#Create-a-new-helm-chart-release)
 - [**Helm chart deployment**](#Helm-chart-deployment)
-  - [*Helm chart upgrade manual end-to-end test*](#Helm-chart-upgrade-manual-end-to-end-test)
+  - [*Create a new helm chart release*](#Create-a-new-helm-chart-release)
   - [*Helm chart installation on a local cluster*](#Helm-chart-installation-on-a-local-cluster)
   - [*Helm chart installation on an external cluster using your fork*](#Helm-chart-installation-on-an-external-cluster-using-your-fork)
+- [**Before committing**](#Before-committing)
 - [**Pull Request Checklist**](#Pull-Request-Checklist)
 - [**Dependency management**](#Dependency-management)
 
@@ -107,7 +107,7 @@ Runs `make chart-install` and test basic scenarios involving webhooks.
 
 Install the chart in the version above the latest one. Runs `make chart-upgrade`.
 
-For the end-to-end tests, it is assumed that the cluster already exists with the name: `syngit-dev-cluster` (`kind create cluster --name syngit-dev-cluster`). The end-to-end tests are be done on a syngit helm installation. It builds the docker image of the controller and use it as a helm value parameter. The installed chart is the latest available **in the repository** (it does not pull the chart from internet but install from the local path instead).
+For the tests that need a cluster, it is assumed that the cluster already exists with the name: `syngit-dev-cluster` (`make kind-create-cluster`).
 
 ### Create new tests
 
@@ -173,7 +173,9 @@ It will create a path to serve the webhooks for the `RemoteUserBinding` objects.
 
 Fill the conversion file with the `ConvertFrom` and the `ConvertTo` functions as described [here](https://book.kubebuilder.io/multiversion-tutorial/conversion). It is supposed to translate the api definition to the Hub version which is `v1beta1`. Do not forget to add the `APACHE 2` license on top of the file.
 
-## Create a new helm chart release
+## Helm chart deployment
+
+### Create a new helm chart release
 
 Before creating a new chart, run `make manifests` and be sure to have already cleaned up your dev test (`make cleanup-deploy`).
 
@@ -183,32 +185,6 @@ Then, create the Helm chart:
 3. Change the default `.controller.image.tag` in the `values.yaml` file.
 4. Copy the YAML output of each crd (`k get crd remoteusers.syngit.syngit.io -oyaml`) and paste them under the `templates/crd` folder. Don't forget to exclude the `status` and add the cert-manager helm template in the `annotations` and the `spec.conversion` field.
 5. Copy the generated webhooks from `config/webhook/manifests.yaml` and paste it in the `template/webhook/webhook.yaml`.
-
-## Helm chart deployment
-
-### Helm chart upgrade manual end-to-end test
-
-If the a new chart version has been created, an e2e test has to be done. It can be done using `make test-e2e` but it does not test the `helm upgrade` behavior. Thus, here are the manual step to test the chart.
-
-1. On your local cluster, install the previous version
-```bash
-helm install syngit syngit/syngit --version version_N -n syngit --create-namespace
-```
-2. Create a `RemoteUser`, `RemoteUserBinding` & `RemoteSyncer` (especially for testing the conversion webhook)
-3. Run
-```bash
-make docker-build
-make kind-load-image
-```
-4. Upgrade to the new version
-```bash
-make chart-upgrade
-```
-This is equivalent of:
-```bash
-helm upgrade syngit charts/N+1 -n syngit --set controller.image.prefix=local --set controller.image.name=syngit-controller --set controller.image.tag=dev
-```
-5. Check if each of the previously created resources still works.
 
 ### Helm chart installation on a local cluster
 
@@ -234,21 +210,37 @@ helm repo add <YOUR_USERNAME>-syngit https://<YOUR_USERNAME>.github.io/syngit
 helm install syngit <YOUR_USERNAME>-syngit/syngit --version N -n syngit --set controller.image.prefix="ghcr.io/<YOUR_USERNAME>"
 ```
 
-## Before pushing the changes
+## Before committing
 
-The `make deploy-all` command injects a self-signed certificate in all of the webhooks of the `config` folder. That is why, make sure that the `config/webhook` folder does not contain the `manifest.yaml.bak` and the `secret.yaml.bak` files. Otherwise, execute the `config/webhook/cleanup-injector.sh` command. The `manifest.yaml` file must not have the `caBundle` fields for each webhooks. The `secret.yaml` file must have empty value for each of the keys (`server.crt`, `server.key`, `tls.crt` and `tls.key`).
+### Cleanup dev webhooks
+
+Some commands (`make deploy`, `make deploy-all` & `make install-dev-webhooks`) command inject a self-signed certificate in all of the webhooks of the `config` folder. That is why, make sure that the `config/webhook` folder does not contain the `manifest.yaml.bak` and the `secret.yaml.bak` files. 
+
+Otherwise, execute:
+```bash
+make uninstall-dev-webhooks
+```
+
+The `manifests.yaml` file must not have the `caBundle` fields for each webhooks. The `secret.yaml` file must have empty value for each of the keys (`tls.crt` and `tls.key`).
 
 Make sure that all the tests are good by running `make test` and `make test-e2e`.
 
+### Pre commit check
+
+Run:
+```bash
+make pre-commit-check
+```
+
 ## Pull Request Checklist
+
+* You ran `make pre-commit-check` and everything passed.
 
 * The pull request should target the `main` branch of the syngit-org repository. Please rebase to the current `main` branch before submitting your pull request. If it doesn't merge cleanly with `main` you may be asked to rebase your changes.
 
 * Single Commit per PR: Each Pull Request (PR) should contain only one commit. This approach simplifies tracking changes and makes the history more readable.
 
 * If your patch is not getting reviewed or you need a specific person to review it, you can @-reply a reviewer asking for a review in the pull request or a comment.
-
-* The tests pass.
 
 * Add tests relevant to the fixed bug or new feature.
 
