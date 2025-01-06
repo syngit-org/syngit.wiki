@@ -49,7 +49,7 @@ What are the permissions that must be given to the Personal Access Token?
 - write repositories
 - read user (if the annotation `github.syngit.io/auth.test: 'true'` is defined)
 
-The annotations that starts by `github.syngit.io`, `gitlab.syngit.io`, etc. are managed by external git server providers (not implemented yet).
+The annotations that starts by `github.syngit.io`, `gitlab.syngit.io`, etc. are managed by external git server providers [🌍 External providers](https://github.com/syngit-org/syngit/wiki/%F0%9F%8C%8D-External-providers).
 
 #### RemoteUserBinding
 
