@@ -1,6 +1,6 @@
 This documentation explains how the tests are made and how to quickly create new ones. Syngit embeds two types of tests: the controllers tests and the end-to-end tests.
 
-## End-to-end tests
+## Behavior tests
 
 Theses tests are located in [`test/e2e/syngit`](https://github.com/syngit-org/syngit/tree/main/test/e2e/syngit). They follow the "behavior driven" paradigm and are aimed to cover the most use cases as possible.
 
