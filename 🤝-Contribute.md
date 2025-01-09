@@ -87,7 +87,7 @@ In order to properly add or modify the logic, you can follow the Issue's instruc
 
 Run `make test` to run all the tests.
 
-- `make test-e2e`: Test the code logic using the "behavior driven tests" paradigm
+- `make test-behavior`: Test the code logic using the "behavior driven tests" paradigm
 
 Deploys 2 sample gitea platforms. Runs all the scenarios by launching the controller using `go test`. A coverage is performed.
 
@@ -219,7 +219,7 @@ make uninstall-dev-webhooks
 
 The `manifests.yaml` file must not have the `caBundle` fields for each webhooks. The `secret.yaml` file must have empty value for each of the keys (`tls.crt` and `tls.key`).
 
-Make sure that all the tests are good by running `make test` and `make test-e2e`.
+Make sure that all the tests are good by running `make test` and `make test-behavior`.
 
 ### Pre commit check
 
