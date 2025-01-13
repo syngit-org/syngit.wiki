@@ -10,9 +10,9 @@ Before launching the test, we ensure the dev environment is correclty installed:
 1. Webhooks certs created on the flight
 2. **Two** `gitea` platforms: for testing different multi-tenancy
 
-### Fast e2e check
+### Fast behavior check
 
-Please use `make fast-e2e` to quickly run you e2e tests. This command install the prerequisites if they do not exist yet. But it do not uninstall them. Therefore, each time (except the first one) the e2e tests will be launched by skipping the installation part.
+Please use `make fast-behavior` to quickly run you behavior tests. This command install the prerequisites if they do not exist yet. But it do not uninstall them. Therefore, each time (except the first one) the behavior tests will be launched by skipping the installation part.
 
 ### Git platforms
 
