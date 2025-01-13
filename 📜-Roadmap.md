@@ -27,8 +27,8 @@ All the points are listed in the priority order (top is the most important).
 
 - [x] RBAC checking when referencing a `Secret` in a `RemoteUser`
 - [x] RBAC checking when referencing `RemoteUser` in a `RemoteUserBinding`
+- [x] Add labels & annotation to the auto-generated `RemoteUserBinding` to inform that it is managed by syngit
 - [ ] Add helm dependency to cert-manager
-- [ ] Add labels & annotation to the auto-generated `RemoteUserBinding` to inform that it is managed by syngit
 - [ ] Ability to choose the git push error default behavior
 - [ ] Default `excludedFields` ConfigMaps
 - [ ] Custom CRDs columns
