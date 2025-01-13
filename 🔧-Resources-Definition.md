@@ -28,14 +28,14 @@ metadata:
   name: remoteuser-sample
   annotations:
 
-    # The syngit.io/associated-remote-userbinding annotation will create 
+    # The syngit.io/associated-remoteuserbinding annotation will create 
     # a RemoteUserBinding which is bind with this RemoteUser and the Kubernetes user 
     # that have created this RemoteUser.
     # If a RemoteUserBinding owned by this Kubernetes user already exists, then
     # this RemoteUser is added to the list of bindings.
     # Because it is owned by all the RemoteUser objects, if this RemoteUser is being deleted
     # and it is the last one of the binding list, then the RemoteUserBinding is deleted as well.
-    syngit.io/associated-remote-userbinding: "true"
+    syngit.io/associated-remoteuserbinding: "true"
 spec:
 
   # The gitBaseDomainFQDN field is used as a reference to the remote git server
