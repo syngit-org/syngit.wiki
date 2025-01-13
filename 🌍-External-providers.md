@@ -10,7 +10,7 @@ The external providers  are built in different projects in the [Syngit organizat
 
 The list of supported providers:
 - Github (only `github.com`): https://github.com/syngit-org/syngit-provider-github
-- Gitlab (only `gitlab.com`): https://github.com/syngit-org/syngit-provider-gitlab
+- Gitlab (`gitlab.com` and custom servers): https://github.com/syngit-org/syngit-provider-gitlab
 
 ### Installation
 
