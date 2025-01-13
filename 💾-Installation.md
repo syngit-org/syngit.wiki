@@ -18,7 +18,7 @@ helm repo update syngit
 2. Install the operator
 You can customize the values before installing the Helm chart. The template can be found under `chart/x.x.x/values.yaml` and add the `-f values.yaml` flag. The `SYNGIT_NAMESPACE` variable can be any namespace on the cluster.
 ```sh
-helm install syngit syngit/syngit --version 0.3.0 -n <SYNGIT_NAMESPACE>
+helm install syngit syngit/syngit --version 0.3.3 -n <SYNGIT_NAMESPACE>
 ```
 
 syngit is now installed on your cluster!
@@ -52,7 +52,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 |-----------------|--------------|------------------------------------------------|
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
-| image.tag       | `v0.3.0`                    | The tag of the image.                          |
+| image.tag       | `v0.3.3`                    | The tag of the image.                          |
 | image.imagePullSecrets       | {}            | A list of secret reference              |
 | securityContext | The recommended values provided by [Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) for a restricted cluster. | The security context. |
 | resources   | Default Kubebuilder resources. | The requests and limits for CPU and memory.   |
@@ -83,6 +83,9 @@ Choose which git providers default configuration are installed. The entries are 
 
 ### Old versions
 
+- [0.3.2](💾-Installation-v0.3.2)
+- [0.3.1](💾-Installation-v0.3.1)
+- [0.3.0](💾-Installation-v0.3.0)
 - [0.2.1](💾-Installation-v0.2.1)
 - [0.2.0](💾-Installation-v0.2.0)
 - [0.1.1](💾-Installation-v0.1.1)
