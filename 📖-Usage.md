@@ -79,7 +79,7 @@ kind: RemoteUser
 metadata:
   name: auto-rub-sample
   annotations:
-    syngit.io/associated-remote-userbinding: "true"
+    syngit.io/associated-remoteuserbinding: "true"
   ...
 ```
 will results as creating this `RemoteUserBinding`:
