@@ -107,7 +107,7 @@ For the tests that need a cluster, it is assumed that the cluster already exists
 
 ### Create new tests
 
-To create new tests, please refer to this page: [🚀 Tests](https://github.com/syngit-org/syngit/wiki/🚀-Tests)
+To create new tests, please refer to this page: [⚗️ Tests](https://github.com/syngit-org/syngit/wiki/⚗️-Tests)
 
 ## Use github actions
 
