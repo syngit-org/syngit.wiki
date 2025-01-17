@@ -81,10 +81,9 @@ metadata:
   # It can be anything
   name: default-excluded-fields-config
 
-  # The user's namespace.
+  # The user's namespace or the syngit's namespace
   namespace: test
-
-  annotations:
+  labels:
 
     # The syngit.io/cluster-default-excluded-fields will only have effects on
     # ConfigMaps who are located in the same namespace where syngit is installed.
