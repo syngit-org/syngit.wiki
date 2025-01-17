@@ -85,8 +85,8 @@ metadata:
   namespace: test
   labels:
 
-    # The syngit.io/cluster-default-excluded-fields will only have effects on
-    # ConfigMaps who are located in the same namespace where syngit is installed.
+    # The syngit.io/cluster-default-excluded-fields label will only have effects
+    # on ConfigMaps who are located in the same namespace where syngit is installed.
     # When set to "true", it forces the excludedFields to be used by all of
     # the RemoteSyncer of the cluster.
     syngit.io/cluster-default-excluded-fields: "true"
