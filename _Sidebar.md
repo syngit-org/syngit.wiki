@@ -20,6 +20,6 @@
 
 ## [✅ Governance](✅-Governance)
 
-## [🚀 Tests](🚀-Tests)
+## [⚗️ Tests](⚗️-Tests)
 
 ## [💻 Commands](💻-Commands)
