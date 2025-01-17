@@ -68,6 +68,9 @@ It deploy two git platforms (using [gitea](https://about.gitea.com/)) and syngit
 #### `make fast-behavior`: Run the behavior tests
 Deploys the test environment if not already deployed & run the behavior tests. Otherwise, it only runs the behavior tests. It will not undeploy the environment.
 
+#### `make test-selected TEST_NUMBER=X`: Run only one selected behavior test
+Deploys the test environment if not already deployed & run the behavior tests. Otherwise, it only runs the **selected** behavior test. It will not undeploy the environment.
+
 #### `make test-chart-install`: Test the chart installation
 Install the latest version of the local `charts/` and test a basic use-case to validate that wehooks work.
 
