@@ -83,6 +83,14 @@ metadata:
 
   # The user's namespace.
   namespace: test
+
+  annotations:
+
+    # The syngit.io/cluster-default-excluded-fields will only have effects on
+    # ConfigMaps who are located in the same namespace where syngit is installed.
+    # When set to "true", it forces the excludedFields to be used by all of
+    # the RemoteSyncer of the cluster.
+    syngit.io/cluster-default-excluded-fields: "true"
 data:
 
   # A list of field that will be removed from the final YAML file
