@@ -16,13 +16,29 @@ Please use `make fast-behavior` to quickly run you behavior tests. This command 
 
 ### Git platforms
 
-There are two git platforms: *jupyter* & *saturn* which both embeds the *blue* & *green* repositories. These multiple patforms/repos are needed in order to properly test the RBAC and multi-tenancy.
+There are two git platforms: *jupyter* & *saturn* which both embeds the *merry* & *sunny* repositories. These multiple patforms/repos are needed in order to properly test the RBAC and multi-tenancy.
 
 ### Personas
 
-- `Sanji`: He does not have any rights on any repositories of any platforms. Aimed to be used when we want to validate that we cannot have any access to a repo.
-- `Chopper`: He has access to *blue* repository on *jupyter*
-- `Luffy`: He has access to all of the repos in *jupyter* and only the *blue* repo in *saturn*
+#### `Admin`
+- Gitea: All access on all the repository of all platforms.
+- Kubernetes: Cluster admin.
+- For what it should be used for? Any action that are supposed to be done by the cluster operator.
+
+#### `Luffy`
+- Gitea: All access on all the repository of all platforms.
+- Kubernetes: Admin in the `test` namespace.
+- For what it should be used for? Any action that are supposed to be done by the DevOps of the `test` team.
+
+#### `Chopper`
+- Gitea: Access on the *blue* repository on *jupyter*
+- Kubernetes: Admin in the `test` namespace.
+- For what it should be used for? To test the limited access to the git server.
+
+#### `Sanji`
+- Gitea: Does not have any rights on any repositories of any platforms.
+- Kubernetes: Can only create a `Secret` for storing its own credentials, a `RemoteUser` for itself. Can get its own `RemoteUserBinding` and all `RemoteSyncers.`
+- For what it should be used for? Aimed to be used when we want to validate that we cannot have any access to a repo or to a Kubernetes resource.
 
 ### Create a new test
 
