@@ -31,7 +31,7 @@ There are two git platforms: *jupyter* & *saturn* which both embeds the *merry* 
 - For what it should be used for? Any action that are supposed to be done by the DevOps of the `test` team.
 
 #### `Chopper`
-- Gitea: Access on the *blue* repository on *jupyter*
+- Gitea: Access on the *blue* repository on *jupyter*.
 - Kubernetes: Admin in the `test` namespace.
 - For what it should be used for? To test the limited access to the git server.
 
@@ -41,6 +41,8 @@ There are two git platforms: *jupyter* & *saturn* which both embeds the *merry* 
 - For what it should be used for? Aimed to be used when we want to validate that we cannot have any access to a repo or to a Kubernetes resource.
 
 ### Create a new test
+
+The tests `02_commitonly_cm_test.go` and `20_objects_without_annotations_test.go` are good and simple tests. They are good examples to create new tests.
 
 #### Impersonation
 
