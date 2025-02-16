@@ -72,7 +72,7 @@ Choose which git providers default configuration are installed. The entries are 
 | gitlab.enabled      | `false`       | Install the gitlab provider deployment.     |
 | gitlab.image.prefix    | `ghcr.io/syngit-org`      | The repository where the image is stored.      |
 | gitlab.image.name      | `syngit-provider-gitlab-controller`  | The name of the image.     |
-| gitlab.image.tag       | `v0.1.0`                    | The tag of the image.              |
+| gitlab.image.tag       | `v0.2.0`                    | The tag of the image.              |
 | github.enabled      | `false`       | Install the github provider deployment.     |
 | github.image.prefix    | `ghcr.io/syngit-org`      | The repository where the image is stored.      |
 | github.image.name      | `syngit-provider-github-controller`  | The name of the image.     |
