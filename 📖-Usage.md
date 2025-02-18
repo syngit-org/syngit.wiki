@@ -92,7 +92,7 @@ spec:
   subject:
     kind: User
     name: user1-k8s
-  remoteRefs:
+  remoteUserRefs:
     - name: auto-rub-sample
 ```
 
@@ -204,7 +204,7 @@ metadata:
 spec:
   ...
   defaultUnauthorizedUserMode: UseDefaultUser
-  defaultUser:
+  defaultRemoteUserRef:
     name: default-remote-user
   ...
 ```
