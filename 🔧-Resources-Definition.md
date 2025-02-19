@@ -22,20 +22,10 @@ stringData:
 ## RemoteUser
 
 ```yaml
-apiVersion: syngit.io/v1beta2
+apiVersion: syngit.io/v1beta3
 kind: RemoteUser
 metadata:
   name: remoteuser-sample
-  annotations:
-
-    # The syngit.io/associated-remoteuserbinding annotation will create 
-    # a RemoteUserBinding which is bind with this RemoteUser and the Kubernetes user 
-    # that have created this RemoteUser.
-    # If a RemoteUserBinding owned by this Kubernetes user already exists, then
-    # this RemoteUser is added to the list of bindings.
-    # Because it is owned by all the RemoteUser objects, if this RemoteUser is being deleted
-    # and it is the last one of the binding list, then the RemoteUserBinding is deleted as well.
-    syngit.io/associated-remoteuserbinding: "true"
 spec:
 
   # The gitBaseDomainFQDN field is used as a reference to the remote git server
@@ -66,9 +56,13 @@ spec:
     kind: User
     name: kubernetes-user
 
-  # The remoteRefs field is a list of reference to RemoteUser objects.
-  remoteRefs:
+  # The remoteUserRefs field is a list of reference to RemoteUser objects.
+  remoteUserRefs:
     - name: remoteuser-sample
+
+  # The remoteTargetRefs field is a list of reference to RemoteTarget objects.
+  remoteTargetRefs:
+    - name: remotetarget-sample
 ```
 
 ## Default excluded fields configuration
@@ -230,6 +224,7 @@ spec:
 
 ## Old versions
 
+- [0.3.5](🔧-Resources-Definition-v0.3.5)
 - [0.1.0](🔧-Resources-Definition-v0.1.0)
 - [0.0.5](resources-definition-v0.0.5)
 - [0.0.2](resources-definition-v0.0.2)
