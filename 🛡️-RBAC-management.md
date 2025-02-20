@@ -1,5 +1,3 @@
-:warning: This documentation works well with the current Syngit version but do not consider the `RemoteTarget` object for now as it will be release in a future version.
-
 Syngit has been designed to have a proper RBAC management. That is why, all the logic relies on the `RemoteUserBinding` object. By default, every process using Syngit is done "as" the user who has made the operation.
 
 ## Quick explanation
