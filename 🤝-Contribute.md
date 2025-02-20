@@ -214,7 +214,7 @@ Some commands (`make run`, `make deploy`, `make install-dev-webhooks`, ...) inje
 
 To ensure cleaning up the all dev environment, execute:
 ```bash
-make cleanup-webhooks-for-run
+make cleanup-run
 ```
 or
 ```bash
