@@ -9,6 +9,8 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: default-excluded-fields-config
+  annotations:
+    syngit.io/cluster-default-excluded-fields: "true"
 data:
   excludedFields: |
     - metadata.managedFields
