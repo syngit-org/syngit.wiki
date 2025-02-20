@@ -86,7 +86,7 @@ The [RemoteSyncer](https://github.com/syngit-org/syngit/wiki/🔧-Resources-defi
 
 *I. The remote git repository configuration*
 
-Set the repository url and the branch where the resources will be pushed in these fields: `remoteRepository` & `defaultBranch`.
+Set the upstream repository url and the branch using these fields: `remoteRepository` & `defaultBranch`. They represent the upstream where the resources should be finally commited. They are useful for the search algorithm that looks for the RemoteTargets that are the most suitable. The `targetStrategy` field must be set in order to ensure that only one `RemoteTarget` is found if the option is set to 'OneTarget'.
 
 <br>
 
@@ -100,7 +100,7 @@ The resources can be scoped in the same way that [Kubernetes webhooks scopes the
 
 The catch logic is performed by the resources scope (previous section) and the user permissions.
 
-The `processMode` field must be set to 'CommitApply' or 'CommitOnly'. If 'CommitApply', then the scoped resources will be pushed and then updated to the cluster. If 'CommitOnly', then the resources will only be pushed to the remote git repository and will be blocked by the webhook (see as an error for the client).
+The `strategy` field must be set to 'CommitApply' or 'CommitOnly'. If 'CommitApply', then the scoped resources will be pushed and then updated to the cluster. If 'CommitOnly', then the resources will only be pushed to the remote git repository and will be blocked by the webhook (see as an error for the client).
 
 If the `defaultUnauthorizedUserMode` field is set to 'Block', then any Kubernetes user that are not in the RemoteUserBindings (of the same namespace), will not be able to apply and push the scoped resources. If the `defaultUnauthorizedUserMode` field is set to 'UseDefaultUser', then any Kubernetes user that are not in the RemoteUserBindings (of the same namespace), will push the resource to the git repository AS the user defined in the `defaultUserRef` field.
 
@@ -140,9 +140,10 @@ The `defaultBlockAppliedMessage` field is used to define the default webhook's e
 
 ## The webhooks
 
-In syngit, there is 3 type of webhooks:
+In syngit, there is 5 types of webhooks:
 - validation webhooks
-- user association webhook
+- RBAC checker webhooks
+- patterns webhooks
 - catcher webhooks
 - conversion webhooks
 
@@ -152,21 +153,37 @@ Two ports needs to be opened on the nodes that are hosting the operator: 9443 & 
 
 ### Validation webhooks
 
-The validation webhooks are aimed to validate the objects schema and some more precise field validation. For instance, in the RemoteSyncer object, if the `defaultUnauthorizedUserMode` is set to 'UseDefaultUserBind', then the `defaultUserRef` field must be defined.
+The validation webhooks are aimed to validate the objects schema and some more precise field validation. For instance, in the RemoteSyncer object, if the `defaultUnauthorizedUserMode` is set to 'UseDefaultUserBind', then the `defaultRemoteUserRef` field must be defined.
 
-### User association webhook
+### Patterns webhook
 
-For now, there is only one webhook that concerns the RemoteUser and the RemoteUserBinding objects.
+The patterns webhook are used with the patterns annotations that allows users to automatically create and bind Syngit's objects.
 
-In the RemoteUser, if the `associatedRemoteUserBinding` field is set to 'true', then a RemoteUserBinding will be automatically created and the RemoteUser will be bound to the Kubernetes user who created the RemoteUser. If the RemoteUserBinding already exists, then the RemoteUser will be added to the list of `remoteRefs`.
+#### RemoteUser association webhook
+
+In the RemoteUser, if the `syngit.io/remoteuserbinding.managed` annotation is set to 'true', then a RemoteUserBinding will be automatically created and the RemoteUser will be bound to the Kubernetes user who created the RemoteUser. If the RemoteUserBinding already exists, then the RemoteUser will be added to the list of `remoteUserRefs`.
 
 ![webhook-owner-remoteuser](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/reconcile-remoteuser.png?raw=true)
 
+#### RemoteSyncer RemoteTarget auto-binder
+
+In the RemoteSyncer, some annotations can be used to automatically create and bind RemoteTarget objects using the patterns.
+
 ### RBAC checker webhook
+
+There is two webhooks that will perform an RBAC checking.
+
+#### RemoteSyncer RBAC checker
 
 This webhook is triggered when creating, updating or deleting a `RemoteSyncer` object. The goal of this webhook is to check if the user who have made the operation has the right permissions to do it. Not clear enough? Let's dive deeper.
 
 The webhook will loop over each resources of the `.scopedResources.rules` field. For each of them, it will create a [`SubjectAccessReview`](https://kubernetes.io/docs/reference/access-authn-authz/authorization/#checking-api-access) and perform a check on the resource using the specified verbs. The subject is the user who have made the operation, the groups associated to the users are also used in the `SubjectAccessReview`.
+
+#### RemoteUserBinding RBAC checker
+
+This webhook is triggered when creating, updating or deleting a `RemoteUserBinding` object. The goal of this webhook is to check if the user who have made the operation can get the `RemoteUser` he want to associate with.
+
+It works in the same way as the previous webhook (using `SubjectAccessReview`).
 
 ### Catcher webhooks
 
@@ -213,14 +230,15 @@ The resource catching process is the following:
 
 The next steps ares based on the retrieved RemoteSyncer configuration:
 
-5. Check if it is not a bypassed user ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/webhook_request_checker.go#L84)).
-6. Search for the associated RemoteUserBinding ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/webhook_request_checker.go#L94)).
-7. Convert the resource to a YAML ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/webhook_request_checker.go#L101)).
+5. Check if it is not a bypassed user ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L93)).
+6. Search for the associated RemoteUserBinding and search for the RemoteTargets that should be set to push the resources to ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L103)).
+7. Convert the resource to a YAML ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L111)).
 8. Send the YAML to the git pusher process ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/webhook_request_checker.go#L120)).
-9. Set the repository path ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/git_pusher.go#L73)).
-10. Write the YAML file ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/git_pusher.go#L78)).
-11. Commit & push the changes ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/git_pusher.go#L85-L96)).
-12. Apply/Delete the resource on the cluster only if the step 11 went well and the `CommitApply` mode is set ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/webhook_request_checker.go#L130)).
+9. Get the repository and latest commit using the merge strategy set in each RemoteTarget ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L52)).
+9. Set the repository path ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L83)).
+10. Write the YAML file ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L89)).
+11. Commit & push the changes ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L96-L107)).
+12. Apply/Delete the resource on the cluster only if the step 11 went well and the `CommitApply` mode is set ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L140)).
 
 ![request-process](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/controller-process.png?raw=true)
 
