@@ -44,7 +44,7 @@ spec:
 ## RemoteUserBinding
 
 ```yaml
-apiVersion: syngit.io/v1beta2
+apiVersion: syngit.io/v1beta3
 kind: RemoteUserBinding
 metadata:
   name: remoteuserbinding-sample
@@ -98,7 +98,7 @@ data:
 ## RemoteSyncer
 
 ```yaml
-apiVersion: syngit.io/v1beta2
+apiVersion: syngit.io/v1beta3
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -112,20 +112,20 @@ spec:
   # is set to "SameBranch" or used for the "defaultUser"
   defaultBranch: main
 
-  # The processMode field specify if the applied Kubernetes object must be
+  # The strategy field specify if the applied Kubernetes object must be
   # commited and applied (CommitApply) OR only commited (CommitOnly) and blocked
   # to the Kubernetes API.
-  processMode: CommitApply
+  strategy: CommitApply
 
-  # (For now, only the "SameBranch" is implemented)
-  # "SameBranch": the requests from any user will be pushed on
-  #               the remoteRepository and using the defaultBranch
-  # (The following modes are not implemented yet)
-  # "MultipleBranch": the requests are going to the branch mapped to
-  #                   the user in the RemotePushMapping object
-  # "MergeRequest": the requests are going to the repository mapped to
-  #                 the user in the RemotePushMapping object
-  pushMode: SameBranch
+  # The targetStrategy is used to ensure pushing on one or multiple targets.
+  # The RemoteTargets are searched based on their upstream repo & branch and
+  # their association to the RemoteUserBinding that belongs to the user.
+  # "OneTarget":      Use it to ensure pushing on only one target at a time.
+  #                   If multiple RemoteTargets are found, then an error
+  #                   will be returned from the webhook.
+  # "MultipleTarget": Use it to push on all the RemoteTargets found (it can
+  #                   be only one or multiple).
+  targetStrategy: OneTarget
 
   # If set to 'Block', the defaultUnauthorizedUserMode field will block all the
   # resources to the Kubernetes API if the user that have applied the resource
@@ -191,16 +191,41 @@ spec:
   defaultBlockAppliedMessage: "The resource has correctly been pushed to the Git repo."
 
   # [Optional]
-  # The defaultUser field is a reference to a RemoteUser object.
+  # The defaultRemoteUserRef field is a reference to a RemoteUser object.
   # If specified, the RemoteUser that references the same remote git server
   # as the RemoteSyncer (with the gitBaseDomainFQDN field)
   # will be used by default to push YAMLs on the remote git repository if
   # and ONLY IF the Kubernetes user who have applied the resource does not
   # have an associated RemoteUserBinding in the same namespace
   # AND if the defaultUnauthorizedUserMode is set to 'UseDefaultUser'.
-  # The resource will be pushed to the remoteRepository on the defaultBranch
-  defaultUser:
+  # The resource will be pushed to the target specified by the
+  # defaultRemoteTargetRef field.
+  defaultRemoteUserRef:
     name: default-remote-user
+
+  # [Optional]
+  # The defaultRemoteTargetRef field is a reference to a RemoteTarget object.
+  # It will be used in the same condition as the defaultRemoteUserRef field.
+  # If the defaultRemoteUserRef field is defined, then the defaultRemoteTargetRef
+  # must be defined as well.
+  defaultRemoteTargetRef:
+    name: default-remote-target
+
+  # [Optional]
+  # The remoteUserBindingSelector is a label selector that will be used when
+  # the search algorithm will try to find the RemoteUserBinding that belongs
+  # to the Kubernetes user.
+  remoteUserBindingSelector:
+    matchLabels:
+      "my-label-key": "my-label-value"
+
+  # [Optional]
+  # The remoteTargetSelector is a label selector that will be used when
+  # the search algorithm will try to find the RemoteTarget(s) that have
+  # the same upstream repo & branch
+  remoteTargetSelector:
+    matchLabels:
+      "my-label-key": "my-label-value"
 
   # [Optional]
   # The bypassInterceptionSubjects field is a list of Kubernetes subjects
@@ -213,11 +238,13 @@ spec:
     namespace: argocd
 
   # [Optional]
-  # The certificate of the remote git server.
-  caBundle: ""
+  # The certificate of the remote git server stored in a Secret object
+  # of type kubernetes.io/tls and stored in the tls.crt key.
+  caBundleSecretRef:
+    name: my-ca-bundle
 
   # [Optional]
-  # git push by skipping the tls verify
+  # Git push by skipping the tls verify
   insecureSkipTlsVerify: false
 
 ```
