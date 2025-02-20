@@ -9,8 +9,6 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: default-excluded-fields-config
-  annotations:
-    syngit.io/cluster-default-excluded-fields: "true"
 data:
   excludedFields: |
     - metadata.managedFields
@@ -27,15 +25,17 @@ data:
 
 The application devops only manage his own application. All of the resources that concerns the cluster itself is not in his scope.
 ```yaml
-apiVersion: syngit.io/v1beta2
+apiVersion: syngit.io/v1beta3
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
+  annotations:
+    syngit.io/remotetarget.pattern.one-or-many-branches: main
 spec:
   remoteRepository: https://github.com/my_repo_path.git
   defaultBranch: main
-  processMode: CommitApply
-  pushMode: SameBranch
+  strategy: CommitApply
+  targetStrategy: OneTarget
   defaultUnauthorizedUserMode: Block
   excludedFieldsConfig:
     name: default-excluded-fields-config
@@ -70,15 +70,17 @@ spec:
 Since the DevOps person of the team is responsible of putting the application into production, the application developer has the role to adapt some Kubernetes resources if changes has to be made. It can be useful if the application developer wants to change the environment variables of a Deployment for example.
 
 ```yaml
-apiVersion: syngit.io/v1beta2
+apiVersion: syngit.io/v1beta3
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
+  annotations:
+    syngit.io/remotetarget.pattern.one-or-many-branches: main
 spec:
   remoteRepository: https://github.com/my_repo_path.git
   defaultBranch: main
-  processMode: CommitApply
-  pushMode: SameBranch
+  strategy: CommitApply
+  targetStrategy: OneTarget
   defaultUnauthorizedUserMode: Block
   excludedFieldsConfig:
     name: default-excluded-fields-config
