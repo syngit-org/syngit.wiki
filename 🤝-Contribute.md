@@ -210,14 +210,16 @@ helm install syngit <YOUR_USERNAME>-syngit/syngit --version N -n syngit --set co
 
 ### Cleanup dev webhooks
 
-Some commands (`make run`, `make deploy`, `make install-dev-webhooks`, ...) inject a self-signed certificate in all of the webhooks of the `config` folder
+Some commands (`make run`, `make deploy`, `make install-dev-webhooks`, ...) inject a self-signed certificate in all of the webhooks of the `config` folder.
 
-Otherwise, execute:
+To ensure cleaning up the all dev environment, execute:
 ```bash
-make delete-certs
+make cleanup-webhooks-for-run
 ```
-
-The `config/webhook` & `config/local` directories should not have `.bak` files. The `config/webhook/manifests.yaml` file must not have the `caBundle` fields for each webhooks. The `config/webhook/secret.yaml` file must have empty value for each of the keys (`tls.crt` and `tls.key`).
+or
+```bash
+make cleanup-webhooks-for-deploy
+```
 
 ### Pre commit check
 
