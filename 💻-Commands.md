@@ -2,9 +2,10 @@ This documentation explains the commands and the variables used in the project. 
 
 ## Variables
 
+These are the most important variables:
 - `IMG=local/syngit-controller:dev`: The default value used to build & push the docker image of the controller.
 - `DEV_CLUSTER=syngit-dev-cluster`: The name of the `kind` cluster used to run the tests.
-- `DEV_WEBHOOK_HOST`: The host used for the webhooks when running the manager using `make run`.
+- `LOCALHOST_BRIDGE`: The host used for the webhooks when running the manager using `make run` (generated using a `docker` command)
 - `TEMP_CERT_DIR`: The cert path used for the webhooks when running the manager using `make run`.
 
 ## Commands
