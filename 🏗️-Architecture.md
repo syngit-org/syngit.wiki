@@ -1,6 +1,7 @@
 ## Summary
 - [**The operator configuration**](#the-operator-configuration)
   - [*RemoteUser*](#remoteuser)
+  - [*RemoteTarget*](#remotetarget)
   - [*RemoteUserBinding*](#remoteuserbinding)
   - [*RemoteSyncer*](#remotesyncer)
 - [**The webhooks**](#the-webhooks)
@@ -47,19 +48,35 @@ What are the permissions that must be given to the Personal Access Token?
 
 - read repositories
 - write repositories
-- read user (if the annotation `github.syngit.io/auth.test: 'true'` is defined)
+- read user (if the annotation `github.syngit.io/auth.test: "true"` is defined)
 
 The annotations that starts by `github.syngit.io`, `gitlab.syngit.io`, etc. are managed by external git server providers [🌍 External providers](https://github.com/syngit-org/syngit/wiki/%F0%9F%8C%8D-External-providers).
+
+#### RemoteTarget
+
+The [RemoteTarget](https://github.com/syngit-org/syngit/wiki/🔧-Resources-definition#remotetarget) object defines a repo and branch target where the resource is supposed to be pushed. The merge strategy is an algorithm that will try to ensure that the target can be merged to the upstream. For now, there is three strategies:
+
+1. `TryFastForwardOrDie`: Try to pull the changes from the upstream. If it is not a fast forward, the webhook will return an error instead of pushing the resource.
+2. `TryHardResetOrDie`: Try to do an hard reset on the latest commit of the upstream.
+3. `TryFastForwardOrHardReset`: First try the fast forward strategy, if there is an error, then try the hard reset strategy.
+
+In order to get the commits from the upstream, the upstream repo and branch must be defined as well.
 
 #### RemoteUserBinding
 
 The [RemoteUserBinding](https://github.com/syngit-org/syngit/wiki/🔧-Resources-definition#remoteuserbinding) object makes association between **one** Kubernetes user and **many** remote git user. The RemoteUsers listed in the RemoteUserBinding **must** refers to different remote git server. This object does not execute any logic, it acts as a "configuration object".
 
-Why can associate many RemoteUsers?
+Why can we associate many RemoteUsers?
 
-- Because, multiple remote git server can be used by the same Kubernetes user. It simplify the process (one RemoteUserBinding referencing only one Kubernetes user instead of multiple RemoteUserBinding referencing the same Kubernetes user).
+- Because multiple remote git server can be used by the same Kubernetes user. It simplify the process (one RemoteUserBinding referencing only one Kubernetes user instead of multiple RemoteUserBinding referencing the same Kubernetes user).
 
 ![remote-user-binding](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/remoteuserbinding.png?raw=true)
+
+The RemoteUserBinding object also makes association between the Kubernetes user and **many** RemoteTargets. A RemoteTarget can only be used by the users that associate it to their own RemoteUserBinding.
+
+Why can we associate many RemoteTargets?
+
+- Because many if the resources pushed by the user can be intercepted by many RemoteSyncers, then we need to have at least one RemoteTarget for each of them.
 
 #### RemoteSyncer
 
