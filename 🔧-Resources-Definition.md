@@ -41,6 +41,51 @@ spec:
 
 ```
 
+## RemoteTarget
+
+```yaml
+apiVersion: syngit.io/v1beta3
+kind: RemoteTarget
+metadata:
+  name: remotetarget-sample
+spec:
+
+  # The upstreamRepository field is used to ensure the mapping with
+  # the RemoteSyncer(s) that defines it as the default repository.
+  # It will also be used for the merge strategies.
+  upstreamRepository: github.com/upstream-ns/upstream-repo.git
+
+  # The upstreamBranch field is used to ensure the mapping with
+  # the RemoteSyncer(s) that defines it as the default repository.
+  # It will also be used for the merge strategies.
+  upstreamBranch: main
+
+  # The targetRepository field defines the repository where the
+  # resource should be pushed. It can be the same as the upstream
+  # repository.
+  targetRepository: github.com/my-username/my-fork.git
+
+  # The targetBranch field defines the branch where the
+  # resource should be pushed. It can be the same as the upstream
+  # branch.
+  targetBranch: main
+
+  # The mergeStrategy defines the strategy that must be used to get
+  # the commits from the upstream. It must be empty if the target
+  # repository and branch are the same.
+  # TryFastForwardOrDie:       Try to pull the changes from the upstream.
+  #                            If it is not a fast forward, the webhook
+  #                            will return an error instead of pushing the
+  #                            resource.
+  # TryHardResetOrDie:         Try to do an hard reset on the latest commit
+  #                            of the upstream.
+  # TryFastForwardOrHardReset: First try the fast forward strategy,
+  #                            if there is an error, then try the hard
+  #                            reset strategy.
+  mergeStrategy: TryFastForwardOrHardReset
+
+```
+
 ## RemoteUserBinding
 
 ```yaml
