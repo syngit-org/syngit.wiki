@@ -4,6 +4,8 @@
 
 ## [📖 Usage](📖-Usage)
 
+## [🕹️ Patterns & strategies](🕹️-Patterns-&-strategies)
+
 ## [🌍 External providers](🌍-External-providers)
 
 ## [🤝 Contribute](🤝-Contribute)
