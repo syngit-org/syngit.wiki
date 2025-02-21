@@ -118,3 +118,20 @@ spec:
   upstreamBranch: main
   upstreamRepository: https://github.com/my_repo_path.git
 ```
+It will be added to the `remoteTargetRefs` list of the `RemoteUserBinding` that belongs to the user "devops-a".
+
+Both of the two "RemoteTarget patterns" can be used as the same time.
+```yaml
+apiVersion: syngit.io/v1beta3
+kind: RemoteSyncer
+metadata:
+  name: remotesyncer-sample
+  annotations:
+    syngit.io/remotetarget.pattern.one-or-many-branches: main
+    syngit.io/remotetarget.pattern.user-specific: one-user-one-branch
+spec:
+  remoteRepository: https://github.com/my_repo_path.git
+  defaultBranch: main
+  targetStrategy: MultipleTarget
+```
+In this configuration, if the user "devops-a" creates a resource, the intercepted resource will be pushed to the "dev" & "devops-a" branch. If the user "devops-b" creates a resource, it will be pushed on the "dev" & "devops-b" branch and so on.
