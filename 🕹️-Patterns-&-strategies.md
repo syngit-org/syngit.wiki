@@ -53,7 +53,7 @@ spec:
   remoteRepository: https://github.com/my_repo_path.git
   defaultBranch: main
 ```
-In this example, the pattern creates a single `RemoteTarget` targeting the same repository as the upstream repo and the branch "main" (in this case, it is also the same as the upstream branch). Finally, it automatically adds the `RemoteTarget` to each `RemoteUserBinding` that is managed by Syngit (those who are created using the previous pattern). If a `RemoteUserBinding` is creating afterward using the pattern, it will automatically add the `RemoteTarget` managed by Syngit by default.
+In this example, the pattern creates a single `RemoteTarget` targeting the same repository as the upstream repo and the branch "main" (in this case, it is also the same as the upstream branch). Finally, it automatically adds the `RemoteTarget` to each `RemoteUserBinding` (in the `spec.remoteTargetRefs` field) that is managed by Syngit (those who are created using the previous pattern). If a `RemoteUserBinding` is creating afterward using the pattern, it will automatically add the `RemoteTarget` managed by Syngit by default.
 
 Example 2:
 ```yaml
