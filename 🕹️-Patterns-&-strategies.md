@@ -66,5 +66,17 @@ metadata:
 spec:
   remoteRepository: https://github.com/my_repo_path.git
   defaultBranch: main
+  targetStrategy: MultipleTarget
 ```
-In this example, the pattern creates two `RemoteTarget`. Both targeting the same repository but one will targets the "first-branch" and the second one targets the "second-branch".
+In this example, the pattern creates two `RemoteTarget`. Both targeting the same repository but one targets the "first-branch" and the second one targets the "second-branch". Also, as you can see, the `targetStrategy` is set to "MultipleTarget". Therefore the resource will be commited and pushed to both of the branch at the same time. If you still want to set the `targetStrategy` to "OneTarget", then you must use the `remoteTargetSelector` field.
+```yaml
+apiVersion: syngit.io/v1beta3
+kind: RemoteSyncer
+  ...
+spec:
+  remoteTargetSelector:
+    matchLabels:
+      syngit.io/remotetarget.branch: first-branch
+      syngit.io/remotetarget.pattern: one-or-many-branches
+```
+
