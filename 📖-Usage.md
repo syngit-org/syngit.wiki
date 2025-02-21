@@ -242,7 +242,7 @@ spec:
   ...
 ```
 
-The annotation is necessary to automatically setup the `RemoteTarget` object that will be used to defined the target where the manifest is going to be pushed (please see the Pattern & Strategy documentation).
+The annotation is necessary to automatically setup the `RemoteTarget` object that will be used to defined the target where the manifest is going to be pushed (please see the [🕹️ Patterns & strategies](🕹️-Patterns-&-strategies) documentation).
 
 ## GitOps integration
 
