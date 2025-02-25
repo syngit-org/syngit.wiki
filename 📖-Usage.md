@@ -25,7 +25,7 @@ For now, the resources can only be intercepted within a namespace. The whole int
 ## The user
 
 The RBAC is one of the key component in syngit. A Kubernetes user **must** be bind to its corresponding user on the remote Git server. Since there is no core object representing a git user in Kubernetes, syngit provides `RemoteUser`. The binding is represented by `RemoteUserBinding`.
-![remote-user-binding](https://github.com/damsien/syngit/blob/main/img/wiki/conception/remoteuserbinding.png?raw=true)
+![remote-user-binding](https://github.com/syngit-org/syngit/blob/v0.4.0/img/wiki/conception/remoteuserbinding.png?raw=true)
 
 In the `RemoteUser`, you will specify a secret that contains the name and the **Personal Access Token** of the Git user (careful: use a **Personal Access Token** and not a simple **Access Token** since we want to connect to a user that can access to many repositories on the git server and not to a single repository).
 
@@ -122,7 +122,9 @@ This `RemoteSyncer` applies these rules for **any** users that are creating or u
 
 ## Target
 
-In this section, we will see what are we going to commit & push and where are we going to commit & push.
+In this section, we will see what are we going to commit & push and where are we going to commit & push. The following schema describe the whole interception process.
+
+![overall-operator-architecure](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/syngit-objects-architecture.png?raw=true)
 
 ### What do we commit & push
 
@@ -243,6 +245,8 @@ spec:
 ```
 
 The annotation is necessary to automatically setup the `RemoteTarget` object that will be used to defined the target where the manifest is going to be pushed (please see the [🕹️ Patterns & strategies](🕹️-Patterns-&-strategies) documentation).
+
+
 
 ## GitOps integration
 
