@@ -1,4 +1,5 @@
 ## Summary
+- [**Overall operator architecture**](#overall-operator-architecture)
 - [**The operator configuration**](#the-operator-configuration)
   - [*RemoteUser*](#remoteuser)
   - [*RemoteTarget*](#remotetarget)
@@ -15,6 +16,10 @@
 The syngit operator has 3 main components : the controller, the webhooks and the operator configuration (CRDs + ConfigMaps). This page explains the role of each component.
 
 For now, all of the instances of this operator are only namespace scoped. Thus, it is not possible to catch cluster-wide resources.
+
+## Overall operator architecture
+
+![overall-operator-architecure](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/syngit-objects-architecture.png?raw=true)
 
 ## The operator configuration
 
