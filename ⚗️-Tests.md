@@ -31,7 +31,7 @@ There are two git platforms: *jupyter* & *saturn* which both embeds the *merry* 
 - For what it should be used for? Any action that are supposed to be done by the DevOps of the `test` team.
 
 #### `Chopper`
-- Gitea: Access on the *blue* repository on *jupyter*.
+- Gitea: Access on the *merry* repository on *jupyter*.
 - Kubernetes: Admin in the `test` namespace.
 - For what it should be used for? To test the limited access to the git server.
 
@@ -91,7 +91,7 @@ Example usage of the `IsObjectInRepo()` function:
 repo := &Repo{
 	Fqdn:  GitP1Fqdn,
 	Owner: "syngituser",
-	Name:  "blue",
+	Name:  "merry",
 }
 exists, err := IsObjectInRepo(*repo, cm)
 ```
