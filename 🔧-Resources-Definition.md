@@ -136,8 +136,14 @@ data:
   # The key MUST be "excludedFields".
   # The value must be an array that can be formatted as YAML.
   excludedFields: |
-    - metadata.generation
     - metadata.annotations.[kubectl.kubernetes.io/last-applied-configuration]
+    - metadata.creationTimestamp
+    - metadata.generateName
+    - metadata.generation
+    - metadata.managedFields
+    - metadata.resourceVersion
+    - metadata.uid
+    - status
 ```
 
 ## RemoteSyncer
