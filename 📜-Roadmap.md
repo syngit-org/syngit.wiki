@@ -30,13 +30,13 @@ All the points are listed in the priority order (top is the most important).
 
 </details>
 
-## 2025/02
+## 2025/03
 
 - [ ] Add helm dependency to cert-manager
 - [ ] Ability to choose the git push error default behavior
 - [ ] Custom CRDs columns
 
-## 2025/03
+## 2025/04
 
 - [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
 - [ ] Path finder : if an object already exists in any form on the remote repo, then replace it
@@ -45,23 +45,24 @@ All the points are listed in the priority order (top is the most important).
 - [ ] Ability to bind a RemoteUser from another namespace
 - [ ] Support for ssh connection
 
-## 2025/04
+## 2025/05
 
 - [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
 - [ ] Attach a specific branch to an user (`RemotePushMapping` object)
 - [ ] Attach a specific fork to an user (`RemotePushMapping` object)
+- [ ] Let bypass all ServiceAccounts by default field (`.spec.
 
-## 2025/05
+## 2025/06
 
 - [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
 - [ ] Initiate the `remotesyncer-from-git` project: a cli that get the data from the git repo to output a `RemoteSyncer` that the exact same resources
 
-## 2025/06
+## 2025/07
 
 - [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
 - [ ] Resources with syngit annotation can be scoped by the controller to be pushed
 
-## 2025/07
+## 2025/08
 
 - [ ] Commit indexer: save commits in the controller's PVC that can be useful in case of git server disconnection
 - [ ] Retry when failed to push because of a locked mutex
