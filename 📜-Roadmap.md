@@ -50,10 +50,11 @@ All the points are listed in the priority order (top is the most important).
 - [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
 - [ ] Attach a specific branch to an user (`RemotePushMapping` object)
 - [ ] Attach a specific fork to an user (`RemotePushMapping` object)
-- [ ] Let bypass all ServiceAccounts by default field (`.spec.
+- [ ] Let bypass all ServiceAccounts by default field (`.spec.bypassAllServiceAccounts: "true"`)
 
 ## 2025/06
 
+- [ ] Push the ServiceAccounts mutations to git **as** the user who has initiated the request
 - [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
 - [ ] Initiate the `remotesyncer-from-git` project: a cli that get the data from the git repo to output a `RemoteSyncer` that the exact same resources
 
