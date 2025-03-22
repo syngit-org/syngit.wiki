@@ -63,7 +63,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 Choose to install the CRDs with Helm of to manually add them. At the root of the yaml file.
 | Entry           | Default value  | Role                                                               |
 |-----------------|----------------|--------------------------------------------------------------------|
-| enabled      | `true`         | Install the CRDs / Update the CRDs without losing the current data |
+| crds.enabled      | `true`         | Install the CRDs / Update the CRDs without losing the current data |
 
 #### Git providers
 Choose which git providers default configuration are installed. The entries are prefixed by `providers:`. Each provider runs in a unique `Pod`. The `providers.controller` values apply to all of the pods of the providers.
@@ -91,7 +91,7 @@ Syngit provides default configuration to increase the user-friendliness of the o
 
 | Entry       | Default value | Role                                          |
 |-------------|---------------|-----------------------------------------------|
-| `defaultExcludedFields.enabled` | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
+| defaultExcludedFields.enabled | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
 
 ### Old versions
 
