@@ -171,21 +171,23 @@ Change the [`cmd/main.go`](https://github.com/syngit-org/syngit/blob/main/cmd/ma
 
 ### Update the controllers & tests default package
 
-Change the default Syngit package version that will be used for the controllers and the tests (`syngit "syngit.io/syngit/api/old_api_version"` -> `syngit "syngit.io/syngit/api/new_api_version"`). Change the package in these files:
+Change the default Syngit package version that will be used for the controllers and the tests (`syngit "syngit.io/syngit/pkg/api/old_api_version"` -> `syngit "syngit.io/syngit/pkg/api/new_api_version"`). Change the package in these files:
 - `internal/controller/*`
 - `internal/interceptor/*`
 - `test/e2e/*`
 <img src="https://raw.githubusercontent.com/syngit-org/syngit/refs/heads/main/img/wiki/contribute/syngit-package-diff.png" width="250" />
 
+### Update webhooks and patterns
+
+Create a new `v1x` folder in this folder to manage the new api:
+- `internal/webhook`
+- `internal/pattern`
+
 ### Conversion webhooks
 
-In the new api folder, for each kind, create a conversion file (`remotexxx_conversion.go`). To make the conversion webhook works, we need to open a webhook server for the concerned kind. The webhook's server path should already exists for the `RemoteUser` & `RemoteSyncer` since we already use ValidationWebhook for both of them. To enable the conversion webhook for the `RemoteUserBinding`, please execute the following:
-```bash
-kubebuilder create webhook --group syngit --version new_api_version --kind RemoteUserBinding --conversion
-```
-It will create a path to serve the webhooks for the `RemoteUserBinding` objects.
+In the new api folder, for each kind, create a conversion file (`remotexxx_conversion.go`). To make the conversion webhook works, we need to open a webhook server for the concerned kind.
 
-Fill the conversion file with the `ConvertFrom` and the `ConvertTo` functions as described [here](https://book.kubebuilder.io/multiversion-tutorial/conversion). It is supposed to translate the api definition to the Hub version which is `v1beta1`. Do not forget to add the `APACHE 2` license on top of the file.
+Fill the conversion file with the `ConvertFrom` and the `ConvertTo` functions as described [here](https://book.kubebuilder.io/multiversion-tutorial/conversion). It is supposed to translate the api definition to the Hub version which is `v1beta3`. Do not forget to add the `APACHE 2` license on top of the file.
 
 ## Helm chart deployment
 
