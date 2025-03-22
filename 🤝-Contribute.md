@@ -145,7 +145,7 @@ kubebuilder create webhook --group syngit --version v1x --kind RemoteSyncer --co
 kubebuilder create webhook --group syngit --version v1x --kind RemoteTarget --conversion --programmatic-validation
 ```
 
-Move the generated types from the `api/v1x` to `pkg/api/v1x`. Change the path of each object in the `PROJECT` file as well. Finally, change the default import path in each webhook files
+Move the generated types from the `api/v1x` to `pkg/api/v1x`. Change the path of each object in the `PROJECT` file as well. Finally, change the default import path in each webhook files and in the `main.go` (`syngitv1x "github.com/syngit-org/syngit/api/v1x"` -> `syngitv1x "github.com/syngit-org/syngit/pkg/api/v1x"`).
 
 ### "Disable" the previous version
 
