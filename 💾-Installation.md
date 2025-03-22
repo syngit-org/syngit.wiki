@@ -91,7 +91,7 @@ Syngit provides default configuration to increase the user-friendliness of the o
 
 | Entry       | Default value | Role                                          |
 |-------------|---------------|-----------------------------------------------|
-| `defaultExcludedFields.enabled | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
+| `defaultExcludedFields.enabled` | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
 
 ### Old versions
 
