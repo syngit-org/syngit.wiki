@@ -186,11 +186,9 @@ By("adding syngit to scheme")
 err := syngitv1N-1.AddToScheme(scheme.Scheme)
 ```
 
-<br>
 In the chart upgrade test, make sure to update the apiVersion N-2 to N-1 (`test/e2e/helm/upgrade/e2e_suite_test.go`).
 
-<br>
-In the 15th test of the e2e tests, change the apiVersion N-2 to N-1 (`test/e2e/syngit/15_conversion_webhook_test.go`)/
+In the 15th test of the e2e tests, change the apiVersion N-2 to N-1 (`test/e2e/syngit/15_conversion_webhook_test.go`).
 
 ### Update webhooks and patterns
 
