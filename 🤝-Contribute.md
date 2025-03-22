@@ -180,8 +180,8 @@ Change the default Syngit package version that will be used for the controllers 
 ### Update webhooks and patterns
 
 Create a new `v1x` folder in this folder to manage the new api:
-- `internal/webhook`
-- `internal/pattern`
+- `internal/webhook/*`
+- `internal/pattern/*`
 
 ### Conversion webhooks
 
