@@ -129,6 +129,24 @@ This action packages the chart and publishes it to the local repository github p
 
 Please use the `kubebuilder` cli to add new api or webhooks.
 
+First generate the api types definitions.
+```sh
+kubebuilder create api --group syngit --version v1x --kind RemoteUser --controller=false --resource=true
+kubebuilder create api --group syngit --version v1x --kind RemoteUserBinding --controller=false --resource=true
+kubebuilder create api --group syngit --version v1x --kind RemoteSyncer --controller=false --resource=true
+kubebuilder create api --group syngit --version v1x --kind RemoteTarget --controller=false --resource=true
+```
+
+And then generate the webhooks.
+```sh
+kubebuilder create webhook --group syngit --version v1x --kind RemoteUser --conversion --programmatic-validation
+kubebuilder create webhook --group syngit --version v1x --kind RemoteUserBinding --conversion --programmatic-validation
+kubebuilder create webhook --group syngit --version v1x --kind RemoteSyncer --conversion --programmatic-validation
+kubebuilder create webhook --group syngit --version v1x --kind RemoteTarget --conversion --programmatic-validation
+```
+
+Move the generated types from the `api/v1x` to `pkg/api/v1x`. Change the path of each object in the `PROJECT` file as well. Finally, change the default import path in each webhook files
+
 ### "Disable" the previous version
 
 All of the "Change the markers" section has to be done in the api folder (`pkg/api/api_version`) or in the webhook folder (`internal/webhook/api_version`).
