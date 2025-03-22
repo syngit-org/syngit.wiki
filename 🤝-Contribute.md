@@ -177,6 +177,13 @@ Change the default Syngit package version that will be used for the controllers 
 - `test/e2e/*`
 <img src="https://raw.githubusercontent.com/syngit-org/syngit/refs/heads/main/img/wiki/contribute/syngit-package-diff.png" width="250" />
 
+Concerning the e2e tests, make sure to change the previous version to test the conversion in the `test/e2e/syngit/e2e_suite_test.go` file. In the `setupManager()` function, do not forget to update the scheme registration:
+```go
+By("adding syngit to scheme")
+// Add the previous apiVersion for conversion
+err := syngitv1N-1.AddToScheme(scheme.Scheme)
+```
+
 ### Update webhooks and patterns
 
 Create a new `v1x` folder in this folder to manage the new api:
