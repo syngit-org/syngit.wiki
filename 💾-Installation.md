@@ -55,7 +55,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 | image.tag       | `v0.4.2`                    | The tag of the image.                          |
 | image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
-| replicas | `3`                           | The number of controller replicas. |
+| replicas | `1`                           | The number of controller replicas. |
 | securityContext | The recommended values provided by [Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) for a restricted cluster. | The security context. |
 | resources   | Default Kubebuilder resources. | The requests and limits for CPU and memory.   |
 | tolerations | `[]`                           | The toleration of the pods of the controller. |
