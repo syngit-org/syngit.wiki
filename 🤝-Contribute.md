@@ -177,12 +177,20 @@ Change the default Syngit package version that will be used for the controllers 
 - `test/e2e/*`
 <img src="https://raw.githubusercontent.com/syngit-org/syngit/refs/heads/main/img/wiki/contribute/syngit-package-diff.png" width="250" />
 
+#### Conversion webhook test tricky part
+
 Concerning the e2e tests, make sure to change the previous version to test the conversion in the `test/e2e/syngit/e2e_suite_test.go` file. In the `setupManager()` function, do not forget to update the scheme registration:
 ```go
 By("adding syngit to scheme")
 // Add the previous apiVersion for conversion
 err := syngitv1N-1.AddToScheme(scheme.Scheme)
 ```
+
+<br>
+In the chart upgrade test, make sure to update the apiVersion N-2 to N-1 (`test/e2e/helm/upgrade/e2e_suite_test.go`).
+
+<br>
+In the 15th test of the e2e tests, change the apiVersion N-2 to N-1 (`test/e2e/syngit/15_conversion_webhook_test.go`)/
 
 ### Update webhooks and patterns
 
