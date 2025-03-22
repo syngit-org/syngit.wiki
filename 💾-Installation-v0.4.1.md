@@ -53,7 +53,9 @@ This section is aimed to configure the controller. The entries are prefixed by `
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
 | image.tag       | `v0.4.1`                    | The tag of the image.                          |
-| image.imagePullSecrets       | {}            | A list of secret reference              |
+| image.imagePullSecrets       | `{}`            | A list of secret reference              |
+| image.imagePullPolicy       | ` `            | The image pull policy              |
+| replicas | `3`                           | The number of controller replicas. |
 | securityContext | The recommended values provided by [Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) for a restricted cluster. | The security context. |
 | resources   | Default Kubebuilder resources. | The requests and limits for CPU and memory.   |
 | tolerations | `[]`                           | The toleration of the pods of the controller. |
@@ -63,7 +65,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 Choose to install the CRDs with Helm of to manually add them. At the root of the yaml file.
 | Entry           | Default value  | Role                                                               |
 |-----------------|----------------|--------------------------------------------------------------------|
-| installCRD      | `true`         | Install the CRDs / Update the CRDs without losing the current data |
+| crds.enabled      | `true`         | Install the CRDs / Update the CRDs without losing the current data |
 
 #### Git providers
 Choose which git providers default configuration are installed. The entries are prefixed by `providers:`. Each provider runs in a unique `Pod`. The `providers.controller` values apply to all of the pods of the providers.
@@ -80,6 +82,18 @@ Choose which git providers default configuration are installed. The entries are 
 | controller.securityContext | The recommended values provided by [Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) for a restricted cluster. | The security context. |
 | controller.resources   | Default Kubebuilder resources. | The requests and limits for CPU and memory.   |
 | controller.tolerations | `[]`                           | The toleration of the pods of the providers controllers. |
+
+#### End-user roles
+
+Syngit provides default roles for the end-users. They are installed by default. It can be disabled by switching the `installEndUserRoles` value to `false`.
+
+#### Default configuration
+
+Syngit provides default configuration to increase the user-friendliness of the operator. They are all provided under the `config` entry.
+
+| Entry       | Default value | Role                                          |
+|-------------|---------------|-----------------------------------------------|
+| defaultExcludedFields.enabled | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
 
 ### Old versions
 
