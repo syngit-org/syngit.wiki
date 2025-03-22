@@ -53,7 +53,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
 | image.tag       | `v0.3.3`                    | The tag of the image.                          |
-| image.imagePullSecrets       | {}            | A list of secret reference              |
+| image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
 | replicas | `3`                           | The number of controller replicas. |
 | securityContext | The recommended values provided by [Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) for a restricted cluster. | The security context. |
