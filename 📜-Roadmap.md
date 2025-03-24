@@ -21,14 +21,14 @@ All the points are listed in the priority order (top is the most important).
 - [x] `RemoteSyncer` validating webhook RBAC checker
 - [x] First implementation of Github platform external provider (to check connection between `RemoteUser` and the remote gh platform)
 
-## v0.3 2025/01
+## v0.3 - 2025/01
 
 - [x] RBAC checking when referencing a `Secret` in a `RemoteUser`
 - [x] RBAC checking when referencing `RemoteUser` in a `RemoteUserBinding`
 - [x] Add labels & annotation to the auto-generated `RemoteUserBinding` to inform that it is managed by syngit
 - [x] Default `excludedFields` ConfigMaps
 
-## v0.4 2025/02
+## v0.4 - 2025/02
 
 - [x] Support for different targets using the `RemoteTarget` object
 
