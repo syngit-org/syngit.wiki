@@ -21,49 +21,51 @@ All the points are listed in the priority order (top is the most important).
 - [x] `RemoteSyncer` validating webhook RBAC checker
 - [x] First implementation of Github platform external provider (to check connection between `RemoteUser` and the remote gh platform)
 
-## 2025/01
+## v0.3 2025/01
 
 - [x] RBAC checking when referencing a `Secret` in a `RemoteUser`
 - [x] RBAC checking when referencing `RemoteUser` in a `RemoteUserBinding`
 - [x] Add labels & annotation to the auto-generated `RemoteUserBinding` to inform that it is managed by syngit
 - [x] Default `excludedFields` ConfigMaps
 
+## v0.4 2025/02
+
+- [x] Support for different targets using the `RemoteTarget` object
+
 </details>
-
-## 2025/03
-
-- [ ] Add helm dependency to cert-manager
-- [ ] Ability to choose the git push error default behavior
-- [ ] Custom CRDs columns
 
 ## 2025/04
 
+- [ ] Custom CRDs columns
 - [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
-- [ ] Path finder : if an object already exists in any form on the remote repo, then replace it
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
-- [ ] Installation : add support for RAW manifest installation & kustomize installation
-- [ ] Ability to bind a RemoteUser from another namespace
-- [ ] Support for ssh connection
+- [ ] Ability to choose the git push error default behavior
 
 ## 2025/05
 
-- [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
-- [ ] Attach a specific branch to an user (`RemotePushMapping` object)
-- [ ] Attach a specific fork to an user (`RemotePushMapping` object)
+- [ ] Add helm dependency to cert-manager
+- [ ] Installation : add support for RAW manifest installation & kustomize installation
 - [ ] Let bypass all ServiceAccounts by default field (`.spec.bypassAllServiceAccounts: "true"`)
 
 ## 2025/06
 
+- [ ] Retry when failed to push because of a locked mutex
 - [ ] Push the ServiceAccounts mutations to git **as** the user who has initiated the request
-- [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
-- [ ] Initiate the `remotesyncer-from-git` project: a cli that get the data from the git repo to output a `RemoteSyncer` that the exact same resources
 
 ## 2025/07
 
-- [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
-- [ ] Resources with syngit annotation can be scoped by the controller to be pushed
+- [ ] Support for ssh connection
+- [ ] Path finder : if an object already exists in any form on the remote repo, then replace it
 
 ## 2025/08
 
+- [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
+- [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
+- [ ] Ability to bind a RemoteUser from another namespace
+
+## 2025/09
+
+- [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
+- [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
+- [ ] Initiate the `remotesyncer-from-git` project: a cli that get the data from the git repo to output a `RemoteSyncer` that the exact same resources
 - [ ] Commit indexer: save commits in the controller's PVC that can be useful in case of git server disconnection
-- [ ] Retry when failed to push because of a locked mutex
