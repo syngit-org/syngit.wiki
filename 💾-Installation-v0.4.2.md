@@ -97,7 +97,7 @@ Syngit provides default configuration to increase the user-friendliness of the o
 
 ### Old versions
 
-- [0.4.0](💾-Installation-v0.4.1)
+- [0.4.1](💾-Installation-v0.4.1)
 - [0.4.0](💾-Installation-v0.4.0)
 - [0.3.5](💾-Installation-v0.3.5)
 - [0.3.3](💾-Installation-v0.3.3)
