@@ -66,7 +66,7 @@ spec:
   subject:
     kind: User
     name: user1-k8s
-  remoteRefs:
+  remoteUserRefs:
     - name: user1-github
 ```
 
