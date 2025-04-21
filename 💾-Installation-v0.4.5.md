@@ -18,7 +18,7 @@ helm repo update syngit
 2. Install the operator
 You can customize the values before installing the Helm chart. The template can be found under `chart/x.x.x/values.yaml` and add the `-f values.yaml` flag. The `SYNGIT_NAMESPACE` variable can be any namespace on the cluster.
 ```sh
-helm install syngit syngit/syngit --version 0.4.4 -n <SYNGIT_NAMESPACE>
+helm install syngit syngit/syngit --version 0.4.5 -n <SYNGIT_NAMESPACE>
 ```
 
 syngit is now installed on your cluster!
