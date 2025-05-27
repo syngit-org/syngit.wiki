@@ -22,7 +22,7 @@ Even for a cluster admin, configuring `RemoteTargets` and make the bind in the `
 
 ### Managed `RemoteUserBinding` for `RemoteUser`
 
-To ensure that users are not updating `RemoteUserBinding` themselves, they can specify specify this pattern as the annotation of their `RemoteUser`.
+To ensure that users are not updating `RemoteUserBinding` themselves, they can specify this pattern as the annotation of their `RemoteUser`.
 
 ```yaml
 apiVersion: syngit.io/v1beta3
