@@ -34,36 +34,36 @@ All the points are listed in the priority order (top is the most important).
 
 </details>
 
-## 2025/04
+## 2025/07
 
 - [ ] Custom CRDs columns
 - [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
 - [ ] Ability to choose the git push error default behavior
 
-## 2025/05
+## 2025/08
 
 - [ ] Add helm dependency to cert-manager
 - [ ] Installation : add support for RAW manifest installation & kustomize installation
 - [ ] Let bypass all ServiceAccounts by default field (`.spec.bypassAllServiceAccounts: "true"`)
 
-## 2025/06
+## 2025/09
 
 - [ ] Retry when failed to push because of a locked mutex
 - [ ] Push the ServiceAccounts mutations to git **as** the user who has initiated the request
 
-## 2025/07
+## 2025/10
 
 - [ ] Support for ssh connection
 - [ ] Path finder : if an object already exists in any form on the remote repo, then replace it
 
-## 2025/08
+## 2025/11
 
 - [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
 - [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
 - [ ] Ability to bind a RemoteUser from another namespace
 
-## 2025/09
+## 2025/12
 
 - [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
 - [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
