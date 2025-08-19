@@ -64,7 +64,7 @@ Run the controller, build & deploy tests.
 #### `make test-build-deploy`: Run tests to build the Docker image and deploy all the manifests
 
 #### `make test-behavior`: Deploy the test environment & run the behavior tests
-It deploy two git platforms (using [gitea](https://about.gitea.com/)) and syngit (using `make deploy`). Then, It runs the e2e tests & undeploy the environment. More info can be found here: [🚀 Tests](https://github.com/syngit-org/syngit/wiki/%F0%9F%9A%80-Tests).
+It deploy two git platforms (using [gitea](https://about.gitea.com/)) and syngit (using `make deploy`). Then, It runs the e2e tests & undeploy the environment. More info can be found here: [⚗️ Tests](https://github.com/syngit-org/syngit/wiki/⚗️-Tests).
 
 #### `make fast-behavior`: Run the behavior tests
 Deploys the test environment if not already deployed & run the behavior tests. Otherwise, it only runs the behavior tests. It will not undeploy the environment.
