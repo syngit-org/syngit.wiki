@@ -42,20 +42,26 @@ All the points are listed in the priority order (top is the most important).
 
 ## v0.6
 
-- [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
 - [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
-- [ ] Installation : add support for RAW manifest installation & kustomize installation
 
 ## v0.7
 
-- [ ] Ability to choose the git push error default behavior
-- [ ] Support for ssh connection
-- [ ] Ability to bind a RemoteUser from another namespace
-- [ ] Retry when failed to push because of a locked mutex
+- [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
+- [ ] Installation : add support for RAW manifest installation & kustomize installation
 - [ ] Let bypass all ServiceAccounts by default field (`.spec.bypassAllServiceAccounts: "true"`)
 
 ## v0.8
+
+- [ ] Ability to choose the git push error default behavior
+- [ ] Retry when failed to push because of a locked mutex
+
+## v0.9
+
+- [ ] Support for ssh connection
+- [ ] Ability to bind a RemoteUser from another namespace
+
+## v0.10
 
 - [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
 - [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
