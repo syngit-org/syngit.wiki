@@ -36,8 +36,8 @@ All the points are listed in the priority order (top is the most important).
 
 ## v0.5
 
-- [ ] Add helm dependency to cert-manager
-- [ ] Path finder : if an object already exists in any form on the remote repo, then replace it
+- [x] Add helm dependency to cert-manager
+- [x] Path finder : if an object already exists in any form on the remote repo, then replace it
 - [ ] Custom CRDs columns
 
 ## v0.6
