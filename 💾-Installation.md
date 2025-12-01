@@ -107,4 +107,3 @@ Syngit provides an embedded cert-manager chart to install the cert-manager contr
 - [0.3.x](💾-Installation-v0.3)
 - [0.2.x](💾-Installation-v0.2)
 - [0.1.x](💾-Installation-v0.1)
-- [0.0.x](💾-Installation-v0.0.5)
