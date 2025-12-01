@@ -18,7 +18,7 @@ helm repo update syngit
 2. Install the operator
 You can customize the values before installing the Helm chart. The template can be found under `chart/x.x.x/values.yaml` and add the `-f values.yaml` flag. The `SYNGIT_NAMESPACE` variable can be any namespace on the cluster.
 ```sh
-helm install syngit syngit/syngit --version 0.4.7 -n <SYNGIT_NAMESPACE>
+helm install syngit syngit/syngit --version 0.4.8 -n <SYNGIT_NAMESPACE>
 ```
 
 syngit is now installed on your cluster!
@@ -28,7 +28,7 @@ syngit is now installed on your cluster!
 To upgrade syngit operator, execute the following command:
 ```sh
 helm repo update syngit
-helm upgrade -n <SYNGIT_NAMESPACE> --version 0.4.7 syngit syngit/syngit
+helm upgrade -n <SYNGIT_NAMESPACE> --version 0.4.8 syngit syngit/syngit
 ```
 
 The upgrade is full automated. If there is a new `apiVersion` of the CRDs, then the old objects will be converted to the new `apiVersion` using conversion webhooks.
@@ -52,7 +52,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 |-----------------|--------------|------------------------------------------------|
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
-| image.tag       | `v0.4.7`                    | The tag of the image.                          |
+| image.tag       | `v0.4.8`                    | The tag of the image.                          |
 | image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
 | replicas | `1`                           | The number of controller replicas. |
@@ -94,25 +94,17 @@ Syngit provides default configuration to increase the user-friendliness of the o
 |-------------|---------------|-----------------------------------------------|
 | defaultExcludedFields.enabled | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
 
+#### Cert-manager embedded installation
+
+Syngit provides an embedded cert-manager chart to install the cert-manager controller (and not the CRD that should be installed manually: https://github.com/cert-manager/cert-manager/releases/download/v1.19.1/cert-manager.crds.yaml)
+
+| Entry       | Default value | Role                                          |
+|-------------|---------------|-----------------------------------------------|
+| certmanager.dependency.enabled | `true` | Install the cert-manager chart v1.19.1. |
+
 ### Old versions
 
-- [0.4.6](💾-Installation-v0.4.6)
-- [0.4.5](💾-Installation-v0.4.5)
-- [0.4.4](💾-Installation-v0.4.4)
-- [0.4.3](💾-Installation-v0.4.3)
-- [0.4.2](💾-Installation-v0.4.2)
-- [0.4.1](💾-Installation-v0.4.1)
-- [0.4.0](💾-Installation-v0.4.0)
-- [0.3.5](💾-Installation-v0.3.5)
-- [0.3.3](💾-Installation-v0.3.3)
-- [0.3.2](💾-Installation-v0.3.2)
-- [0.3.1](💾-Installation-v0.3.1)
-- [0.3.0](💾-Installation-v0.3.0)
-- [0.2.1](💾-Installation-v0.2.1)
-- [0.2.0](💾-Installation-v0.2.0)
-- [0.1.1](💾-Installation-v0.1.1)
-- [0.0.5](installation-v0.0.5)
-- [0.0.4](installation-v0.0.4)
-- [0.0.3](installation-v0.0.3)
-- [0.0.2](installation-v0.0.2)
-- [0.0.1](installation-v0.0.1)
+- [0.3.x](💾-Installation-v0.3.5)
+- [0.2.x](💾-Installation-v0.2.1)
+- [0.1.x](💾-Installation-v0.1.1)
+- [0.0.x](installation-v0.0.5)
