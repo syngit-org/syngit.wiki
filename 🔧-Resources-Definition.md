@@ -302,8 +302,5 @@ spec:
 
 ## Old versions
 
-- [0.3.5](🔧-Resources-Definition-v0.3.5)
-- [0.1.0](🔧-Resources-Definition-v0.1.0)
-- [0.0.5](resources-definition-v0.0.5)
-- [0.0.2](resources-definition-v0.0.2)
-- [0.0.1](resources-definition-v0.0.1)
+- [v1beta3](🔧-Resources-Definition-v1beta3)
+- [v1beta2](🔧-Resources-Definition-v1beta2)
