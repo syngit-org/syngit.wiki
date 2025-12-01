@@ -14,7 +14,7 @@ The `main` branch represents the version that is under development. The bug corr
 
 ## Decision making
 
-The decision about the roadmap and which features needs to be implemented can be done on Slack: https://discord.gg/ue3fN99Hap.
+The decision about the roadmap and which features needs to be implemented can be done on Discord: https://discord.gg/ue3fN99Hap.
 
 The maintainers can ask recommendations or reviews on decisions on Slack. If no discussion are opened about a decision or if nobody answer the decision review, then the maintainers can decide which features and bug corrections will be implemented in which version.
 
