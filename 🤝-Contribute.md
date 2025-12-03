@@ -214,7 +214,7 @@ Then, create the Helm chart:
 1. Create a new `vx.x.x` folder under the `charts` directory.
 2. Change the `version` and `appVersion` in the `Chart.yaml` file.
 3. Change the default `.controller.image.tag` in the `values.yaml` file.
-4. Copy the YAML output of each crd (`kustomize build`) and paste them under the `templates/crd` folder. Don't forget to add the cert-manager helm template in the `annotations` and the `spec.conversion` field.
+4. Copy the YAML output of each crd (`kustomize build`) and paste them under the `templates/crd` folder. Don't forget to add the cert-manager helm template in the `annotations` and the `spec.conversion` field and keep the conversion webhook service section as before.
 5. Copy the generated webhooks from `config/webhook/manifests.yaml` and paste it in the `template/webhook/webhook.yaml`.
 
 ### Helm chart installation on a local cluster
