@@ -211,10 +211,10 @@ Fill the conversion file with the `ConvertFrom` and the `ConvertTo` functions as
 Before creating a new chart, run `make manifests` and be sure to have already cleaned up your dev test (`make cleanup-deploy`).
 
 Then, create the Helm chart:
-1. Create a new `x.x.x` folder under the `charts` directory.
+1. Create a new `vx.x.x` folder under the `charts` directory.
 2. Change the `version` and `appVersion` in the `Chart.yaml` file.
 3. Change the default `.controller.image.tag` in the `values.yaml` file.
-4. Copy the YAML output of each crd (`k get crd remoteusers.syngit.syngit.io -oyaml`) and paste them under the `templates/crd` folder. Don't forget to exclude the `status` and add the cert-manager helm template in the `annotations` and the `spec.conversion` field.
+4. Copy the YAML output of each crd (`kustomize build`) and paste them under the `templates/crd` folder. Don't forget to add the cert-manager helm template in the `annotations` and the `spec.conversion` field.
 5. Copy the generated webhooks from `config/webhook/manifests.yaml` and paste it in the `template/webhook/webhook.yaml`.
 
 ### Helm chart installation on a local cluster
