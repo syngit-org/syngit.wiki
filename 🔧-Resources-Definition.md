@@ -22,7 +22,7 @@ stringData:
 ## RemoteUser
 
 ```yaml
-apiVersion: syngit.io/v1beta3
+apiVersion: syngit.io/v1beta4
 kind: RemoteUser
 metadata:
   name: remoteuser-sample
@@ -44,7 +44,7 @@ spec:
 ## RemoteTarget
 
 ```yaml
-apiVersion: syngit.io/v1beta3
+apiVersion: syngit.io/v1beta4
 kind: RemoteTarget
 metadata:
   name: remotetarget-sample
@@ -89,7 +89,7 @@ spec:
 ## RemoteUserBinding
 
 ```yaml
-apiVersion: syngit.io/v1beta3
+apiVersion: syngit.io/v1beta4
 kind: RemoteUserBinding
 metadata:
   name: remoteuserbinding-sample
@@ -149,7 +149,7 @@ data:
 ## RemoteSyncer
 
 ```yaml
-apiVersion: syngit.io/v1beta3
+apiVersion: syngit.io/v1beta4
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -235,6 +235,11 @@ spec:
   # where the resources scoped by this RemoteSyncer will be pushed.
   # e.g. push the resources to the remote git repository with the path "/my_configmaps"
   rootPath: "/my_configmaps"
+
+  # The resourceFinder field locates the resource among the files of the repository.
+  # When the resource is intercepted, the corresponding manifest replaces the one(s)
+  # currently existing in the repository. Default to true
+  resourceFinder: true
 
   # [Optional]
   # The defaultBlockAppliedMessage field represent the message that the webhook will
