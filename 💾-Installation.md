@@ -3,9 +3,8 @@ This installation page explains the configuration of each way of the syngit inst
 ## Helm
 
 ### Prerequisites
-- Access to a Kubernetes v1.11.3+ cluster.
-- ⚠️ Cert Manager version 1.13+ on the cluster.
-- helm version v3.0.0+.
+
+cert-manager must be installed on the cluster. It can be installed on your own or by using the embedded chart (`certmanager.dependency.enabled=true`).
 
 ### Install the chart
 
@@ -18,7 +17,7 @@ helm repo update syngit
 2. Install the operator
 You can customize the values before installing the Helm chart. The template can be found under `chart/x.x.x/values.yaml` and add the `-f values.yaml` flag. The `SYNGIT_NAMESPACE` variable can be any namespace on the cluster.
 ```sh
-helm install syngit syngit/syngit --version 0.4.8 -n <SYNGIT_NAMESPACE>
+helm install syngit syngit/syngit --version 0.5.0 -n <SYNGIT_NAMESPACE>
 ```
 
 syngit is now installed on your cluster!
@@ -28,7 +27,7 @@ syngit is now installed on your cluster!
 To upgrade syngit operator, execute the following command:
 ```sh
 helm repo update syngit
-helm upgrade -n <SYNGIT_NAMESPACE> --version 0.4.8 syngit syngit/syngit
+helm upgrade -n <SYNGIT_NAMESPACE> --version 0.5.0 syngit syngit/syngit
 ```
 
 The upgrade is full automated. If there is a new `apiVersion` of the CRDs, then the old objects will be converted to the new `apiVersion` using conversion webhooks.
@@ -52,7 +51,8 @@ This section is aimed to configure the controller. The entries are prefixed by `
 |-----------------|--------------|------------------------------------------------|
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
-| image.tag       | `v0.4.8`                    | The tag of the image.                          |
+| image.tag       | `v0.5.0`                    | The tag of the image.                          |
+| image.featureGates | `ResourceFinder=true | The feature gates to enable or disable |
 | image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
 | replicas | `1`                           | The number of controller replicas. |
@@ -100,10 +100,11 @@ Syngit provides an embedded cert-manager chart to install the cert-manager contr
 
 | Entry       | Default value | Role                                          |
 |-------------|---------------|-----------------------------------------------|
-| certmanager.dependency.enabled | `true` | Install the cert-manager chart v1.19.1. |
+| certmanager.dependency.enabled | `false` | Install the cert-manager chart v1.19.1. |
 
 ### Old versions
 
+- [0.4.x](💾-Installation-v0.4)
 - [0.3.x](💾-Installation-v0.3)
 - [0.2.x](💾-Installation-v0.2)
 - [0.1.x](💾-Installation-v0.1)
