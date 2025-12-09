@@ -100,7 +100,7 @@ Syngit provides an embedded cert-manager chart to install the cert-manager contr
 
 | Entry       | Default value | Role                                          |
 |-------------|---------------|-----------------------------------------------|
-| certmanager.dependency.enabled | `true` | Install the cert-manager chart v1.19.1. |
+| certmanager.dependency.enabled | `false` | Install the cert-manager chart v1.19.1. |
 
 ### Old versions
 
