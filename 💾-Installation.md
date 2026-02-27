@@ -73,11 +73,11 @@ Choose which git providers default configuration are installed. The entries are 
 | gitlab.enabled      | `false`       | Install the gitlab provider deployment.     |
 | gitlab.image.prefix    | `ghcr.io/syngit-org`      | The repository where the image is stored.      |
 | gitlab.image.name      | `syngit-provider-gitlab-controller`  | The name of the image.     |
-| gitlab.image.tag       | `v0.2.1`                    | The tag of the image.              |
+| gitlab.image.tag       | `v0.3.0`                    | The tag of the image.              |
 | github.enabled      | `false`       | Install the github provider deployment.     |
 | github.image.prefix    | `ghcr.io/syngit-org`      | The repository where the image is stored.      |
 | github.image.name      | `syngit-provider-github-controller`  | The name of the image.     |
-| github.image.tag       | `v0.1.0`                    | The tag of the image.              |
+| github.image.tag       | `v0.2.0`                    | The tag of the image.              |
 | controller.securityContext | The recommended values provided by [Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) for a restricted cluster. | The security context. |
 | controller.resources   | Default Kubebuilder resources. | The requests and limits for CPU and memory.   |
 | controller.tolerations | `[]`                           | The toleration of the pods of the providers controllers. |
