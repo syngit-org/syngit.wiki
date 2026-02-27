@@ -32,16 +32,16 @@ All the points are listed in the priority order (top is the most important).
 
 - [x] Support for different targets using the `RemoteTarget` object
 
-</details>
-
 ## v0.5
 
 - [x] Add helm dependency to cert-manager
 - [x] Path finder : if an object already exists in any form on the remote repo, then replace it
-- [ ] Custom CRDs columns
+
+</details>
 
 ## v0.6
 
+- [x] Custom CRDs columns
 - [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
 
