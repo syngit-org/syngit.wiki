@@ -25,7 +25,7 @@ data:
 
 The application devops only manage his own application. All of the resources that concerns the cluster itself is not in his scope.
 ```yaml
-apiVersion: syngit.io/v1beta3
+apiVersion: syngit.io/v1beta4
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -70,7 +70,7 @@ spec:
 Since the DevOps person of the team is responsible of putting the application into production, the application developer has the role to adapt some Kubernetes resources if changes has to be made. It can be useful if the application developer wants to change the environment variables of a Deployment for example.
 
 ```yaml
-apiVersion: syngit.io/v1beta3
+apiVersion: syngit.io/v1beta4
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
