@@ -17,7 +17,7 @@ helm repo update syngit
 2. Install the operator
 You can customize the values before installing the Helm chart. The template can be found under `chart/x.x.x/values.yaml` and add the `-f values.yaml` flag. The `SYNGIT_NAMESPACE` variable can be any namespace on the cluster.
 ```sh
-helm install syngit syngit/syngit --version 0.5.0 -n <SYNGIT_NAMESPACE>
+helm install syngit syngit/syngit --version 0.6.0 -n <SYNGIT_NAMESPACE>
 ```
 
 syngit is now installed on your cluster!
@@ -27,7 +27,7 @@ syngit is now installed on your cluster!
 To upgrade syngit operator, execute the following command:
 ```sh
 helm repo update syngit
-helm upgrade -n <SYNGIT_NAMESPACE> --version 0.5.0 syngit syngit/syngit
+helm upgrade -n <SYNGIT_NAMESPACE> --version 0.6.0 syngit syngit/syngit
 ```
 
 The upgrade is full automated. If there is a new `apiVersion` of the CRDs, then the old objects will be converted to the new `apiVersion` using conversion webhooks.
@@ -51,7 +51,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 |-----------------|--------------|------------------------------------------------|
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
-| image.tag       | `v0.5.0`                    | The tag of the image.                          |
+| image.tag       | `v0.6.0`                    | The tag of the image.                          |
 | image.featureGates | `ResourceFinder=true | The feature gates to enable or disable |
 | image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
@@ -104,6 +104,7 @@ Syngit provides an embedded cert-manager chart to install the cert-manager contr
 
 ### Old versions
 
+- [0.5.x](💾-Installation-v0.5)
 - [0.4.x](💾-Installation-v0.4)
 - [0.3.x](💾-Installation-v0.3)
 - [0.2.x](💾-Installation-v0.2)
