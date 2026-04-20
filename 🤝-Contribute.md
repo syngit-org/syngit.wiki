@@ -35,32 +35,31 @@ syngit uses GitHub to manage reviews of pull requests.
 
 ## Prerequisites
 
-1. [`kind`](https://kind.sigs.k8s.io/) v0.21.0+.
-2. `go` version 1.22+.
-3. [`kubebuilder`](https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.3.1) v4 binary.
-4. `make` binary.
+Mandatory:
+- [`kind`](https://kind.sigs.k8s.io/).
+- `go` version 1.25+.
+- `make` binary.
+
+Optional:
+- [`kubebuilder`](https://github.com/kubernetes-sigs/kubebuilder) v4 binary.
+
+To see all the make commands you can do, run `make help`.
+
+> [!NOTE]
+> Every command interacting with a k8s cluster will do on the `kind-syngit-dev-cluster`. If the cluster does not exist, it will either create it or error out. But in any case, it will not perform any operations on any cluster other than the test cluster.
 
 ## Steps to Contribute
 
-### Run dev env
+If you wish to work on an issue, please claim it first by commenting on the GitHub issue that you want to work on. This is to prevent duplicated efforts from contributors on the same issue.
 
-Should you wish to work on an issue, please claim it first by commenting on the GitHub issue that you want to work on it. This is to prevent duplicated efforts from contributors on the same issue.
+### Run dev environment
 
 To quickly run the controller's code, please run the following command:
 
 ```bash
 make run
 ```
-This command allows you to test the reconciling logic and the webhooks. It launches the controller logic in the shell.
-
-Then, you can watch the controller's pods logs in the `syngit` namespace.
-
-### Cleanup dev env
-
-To fully undeploy this dev environment, run the following command:
-```bash
-make cleanup-run
-```
+This command allows you to test the reconciling logic and the webhooks. It launches a kind cluster (for the webhooks) and runs the controllers logic in the shell. `CTRL+C` in your shell to shutdown the manager, uninstall the CRDs, and remove the webhooks.
 
 ### Levels of deployment
 
@@ -69,7 +68,7 @@ There a 3 levels of deployment/testing:
 
 Should be used if you only changed the code.
 
-2. `make deploy`: Deploy using Kustomize. Run the manager in a Pod.
+2. `make deploy-all`: Deploy using Kustomize. Run the manager in a Pod.
 
 Should be used if you changed the api declaration of the objects (in Go) or if you changed resources of the [config/](https://github.com/syngit-org/syngit/tree/main/config) folder.
 
@@ -77,33 +76,19 @@ Should be used if you changed the api declaration of the objects (in Go) or if y
 
 Should be used if you changed the template of the chart.
 
-### Syngit architecture
+### Code architecture
 
-In order to properly add or modify the logic, you can follow the Issue's instructions and look for the [🏗️ Architecture](🏗️-Architecture) documentation.
+In order to properly add or modify the logic, you can follow the Issue's instructions (if there is any) and look for the [🏗️ Architecture](🏗️-Architecture) documentation.
 
 ## Test your changes
 
 ### Run the tests
 
-Run `make test` to run all the tests.
+Run `make test` to run the unit and end-to-end tests (takes ~1-3m). Run `make test-unit` to only run the unit tests (takes ~1m). Run `make test-e2e` to only run the end-to-end tests (takes ~1m).
 
-- `make test-behavior`: Test the code logic using the "behavior driven tests" paradigm
+Run `make test-chart-install` to run the the chart installation test (takes ~3m). Run `make test-chart-upgrade` to run the the chart installation test (takes ~5m).
 
-Deploys 2 sample gitea platforms. Runs all the scenarios by launching the controller using `go test`. A coverage is performed.
-
-- `make test-build-deploy`: Test k8s resources definition
-
-Runs `make deploy` and test basic scenarios involving webhooks.
-
-- `make test-chart-install`: Test the chart installation
-
-Runs `make chart-install` and test basic scenarios involving webhooks.
-
-- `make test-chart-upgrade`: Test the chart upgrade
-
-Install the chart in the version above the latest one. Runs `make chart-upgrade`.
-
-For the tests that need a cluster, it is assumed that the cluster already exists with the name: `syngit-dev-cluster` (`make kind-create-cluster`).
+The `make pre-commit-check` command runs the linter, the unit, end-to-end and chart tests (takes ~5-10m).
 
 ### Create new tests
 
@@ -123,7 +108,7 @@ This action executes the tests. It does not requires any permissions.
 
 3. Release charts
 
-This action packages the chart and publishes it to the local repository github page. In order to test the chart, do not forget to modify the `controller.image.tag` value to make it match with the commit hash of your last commit (eg. `dev-fds53dy`). It requires the `content: write` permissions. And you must set the branch that will be used for the github page in your repository settings. This action is only executed when pushing a new tag (`git tag test-0.2.0` & `git push origin tag test-0.2.0`).
+This action packages the chart and publishes it to the local repository github page. It requires the `content: write` permissions. And you must set the branch that will be used for the github page in your repository settings. This action is only executed when creating a new Github release with a new tag vX.X.X
 
 ## Switch to a new crd api version
 
@@ -154,7 +139,7 @@ All of the "Change the markers" section has to be done in the api folder (`pkg/a
 Change the markers:
 1. Remove the webhook marker (`//+kubebuilder:webhook`) from the (old api) webhooks files (`remotexxx_webhook.go`).
 
-2. The custom webhooks (remoteuser-association & remotesyncer-rbac-checker) have to be changed as well. Copy paste the webhook marker of the previous webhook version into the webhook of the new api. Change the api version inside the marker: **`path=`, `versions=` & `name=`**.
+2. The custom webhooks (remotesyncer-rbac-checker & remoteuserbinding-managed) have to be changed as well. Copy paste the webhook marker of the previous webhook version into the webhook of the new api. Change the api version inside the marker: **`path=`, `versions=` & `name=`**.
 <img src="https://raw.githubusercontent.com/syngit-org/syngit/refs/heads/main/img/wiki/contribute/webhook-version-diff.png" width="500" />
 
 <br /><br />
@@ -179,24 +164,19 @@ Change the default Syngit package version that will be used for the controllers 
 
 #### Conversion webhook test tricky part
 
-Concerning the e2e tests, make sure to change the previous version to test the conversion in the `test/e2e/syngit/e2e_suite_test.go` file. In the `setupManager()` function, do not forget to update the scheme registration. Every versions listed in the CRD (even the deprecated ones) must be registred in the scheme:
+Concerning the e2e tests, make sure to change the previous version to test the conversion in the `test/e2e/syngit/utils/suite.go` file. In the `startEnvtest()` function, do not forget to update the scheme registration. Every versions listed in the CRD (even the deprecated ones) must be registred in the scheme:
 ```go
-By("adding syngit to scheme")
+By("bootstrapping envtest environment")
 // Add the previous apiVersion for conversion
-err := syngitv1N-2.AddToScheme(scheme.Scheme)
-...
-err := syngitv1N-1.AddToScheme(scheme.Scheme)
+Expect(syngitv1x.AddToScheme(scheme.Scheme)).To(Succeed())
+Expect(syngit.AddToScheme(scheme.Scheme)).To(Succeed())
 ```
-
-In the chart upgrade test, make sure to update the apiVersion N-2 to N-1 (`test/e2e/helm/upgrade/e2e_suite_test.go`).
 
 In the 15th test of the e2e tests, change the apiVersion N-2 to N-1 (`test/e2e/syngit/15_conversion_webhook_test.go`).
 
-### Update webhooks and patterns
+### Update webhooks
 
-Create a new `v1x` folder in this folder to manage the new api:
-- `internal/webhook/*`
-- `internal/pattern/*`
+Replace the current version to the new one in the `interal/webhook` folder.
 
 ### Conversion webhooks
 
@@ -208,10 +188,9 @@ Fill the conversion file with the `ConvertFrom` and the `ConvertTo` functions as
 
 ### Create a new helm chart release
 
-Before creating a new chart, run `make manifests` and be sure to have already cleaned up your dev test (`make cleanup-deploy`).
+Before creating a new chart, run `make manifests` and be sure to have already cleaned up your dev env test (`make cleanup-force`).
 
-Then, create the Helm chart:
-1. Create a new `vx.x.x` folder under the `charts` directory.
+Then, replace the current Helm chart:
 2. Change the `version` and `appVersion` in the `Chart.yaml` file.
 3. Change the default `.controller.image.tag` in the `values.yaml` file.
 4. Copy the YAML output of each crd (`kustomize build`) and paste them under the `templates/crd` folder. Don't forget to add the cert-manager helm template in the `annotations` and the `spec.conversion` field and keep the conversion webhook service section as before.
@@ -221,16 +200,12 @@ Then, create the Helm chart:
 
 To install the chart:
 ```bash
-make docker-build && make kind-load-image && make chart-install
-```
-To uninstall the chart:
-```bash
-make chart-uninstall
+make chart-install
 ```
 
 ### Helm chart installation on an external cluster using your fork
 
-The following process can be done on an external cluster as well by using the "Chart releaser" github actions.
+The following process can be done on an external cluster. It is needed to first run the "Chart releaser" github actions by creating a new Github release on the repo.
 
 1. Add your own helm repo
 ```bash
@@ -249,14 +224,7 @@ Some commands (`make run`, `make deploy`, `make install-dev-webhooks`, ...) inje
 
 To ensure cleaning up the all dev environment, execute:
 ```bash
-make force-cleanup
-```
-
-### Pre commit check
-
-Run:
-```bash
-make pre-commit-check
+make cleanup-force
 ```
 
 ## Pull Request Checklist
