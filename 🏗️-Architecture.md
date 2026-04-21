@@ -244,15 +244,15 @@ Example of a RemoteSyncer process that is configure as CommitOnly:
 
 ## Code references
 
-Api references: [`api`](https://github.com/syngit-org/syngit/tree/main/pkg/api)
-Test environment: [`envtest`](https://github.com/syngit-org/syngit/tree/main/pkg/envtest)
-Syngit standard errors: [`errors`](https://github.com/syngit-org/syngit/tree/main/pkg/errors)
-Feature flags: [`feature`](https://github.com/syngit-org/syngit/tree/main/pkg/feature)
-Controllers: [`controller`](https://github.com/syngit-org/syngit/tree/main/internal/controller)
-Webhooks: [`webhook`](https://github.com/syngit-org/syngit/tree/main/internal/webhook)
-Catcher interception related pkg: [`interceptor`](https://github.com/syngit-org/syngit/tree/main/internal/interceptor)
-Files transformation related pkg: [`transformer`](https://github.com/syngit-org/syngit/tree/main/internal/transformer)
-Git related pkg: [`pusher`](https://github.com/syngit-org/syngit/tree/main/internal/pusher)
+- Api references: [`api`](https://github.com/syngit-org/syngit/tree/main/pkg/api)
+- Test environment: [`envtest`](https://github.com/syngit-org/syngit/tree/main/pkg/envtest)
+- Syngit standard errors: [`errors`](https://github.com/syngit-org/syngit/tree/main/pkg/errors)
+- Feature flags: [`feature`](https://github.com/syngit-org/syngit/tree/main/pkg/feature)
+- Controllers: [`controller`](https://github.com/syngit-org/syngit/tree/main/internal/controller)
+- Webhooks: [`webhook`](https://github.com/syngit-org/syngit/tree/main/internal/webhook)
+- Catcher interception related pkg: [`interceptor`](https://github.com/syngit-org/syngit/tree/main/internal/interceptor)
+- Files transformation related pkg: [`transformer`](https://github.com/syngit-org/syngit/tree/main/internal/transformer)
+- Git related pkg: [`pusher`](https://github.com/syngit-org/syngit/tree/main/internal/pusher)
 
 ## Conclusion
 
