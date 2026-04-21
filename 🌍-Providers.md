@@ -26,7 +26,7 @@ The transformer providers code are in different Syngit project as well. However,
 
 ### Installation
 
-The [💾 Installation#git-providers](https://github.com/syngit-org/syngit/wiki/💾-Installation#git-providers) documentation explains how to enable and customize the configuration for the providers.
+The [💾 Installation#git-providers](https://github.com/syngit-org/syngit/wiki/💾-Installation#git-providers) documentation explains how to enable and customize the configuration of the platform providers. Transformer providers can simply being enabled with feature flags.
 
 ### Usage
 
