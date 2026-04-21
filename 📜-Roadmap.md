@@ -37,37 +37,27 @@ All the points are listed in the priority order (top is the most important).
 - [x] Add helm dependency to cert-manager
 - [x] Path finder : if an object already exists in any form on the remote repo, then replace it
 
+## v0.6
+- [x] Custom CRDs columns
+
 </details>
 
-## v0.6
-
-- [x] Custom CRDs columns
-- [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
+- [ ] Add the Helm values provider
+- [ ] Add the Flux HelmRelease provider
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
-
-## v0.7
-
 - [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
 - [ ] Installation : add support for RAW manifest installation & kustomize installation
 - [ ] Let bypass all ServiceAccounts by default field (`.spec.bypassAllServiceAccounts: "true"`)
-
-## v0.8
-
 - [ ] Ability to choose the git push error default behavior
 - [ ] Retry when failed to push because of a locked mutex
-
-## v0.9
-
 - [ ] Support for ssh connection
 - [ ] Ability to bind a RemoteUser from another namespace
-
-## v0.10
-
 - [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
 - [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
 
 ## vX
 
+- [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
 - [ ] Push the ServiceAccounts mutations to git **as** the user who has initiated the request
 - [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
 - [ ] Commit indexer: save commits in the controller's PVC that can be useful in case of git server disconnection
