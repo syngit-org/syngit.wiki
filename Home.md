@@ -15,13 +15,13 @@ syngit can be installed on the cluster using:
 
 To quickly start using the operator, please follow the [📖 Usage](📖-Usage) documentation.
 
-The [🕹️ Patterns & strategies](🕹️-Patterns-&-strategies) documentation explains the syngit's annotations that can be used to configure objects in an easier way.
+The [🕹️ Policies](🕹️-Policies) documentation explains the syngit's annotations that can be used to configure objects in an easier way.
 
 The [🔧 Resources-Definition](🔧-Resources-Definition) documentation explains in details the syngit object configuration.
 
 The [🙌 Default profiles](🙌-Default-Profiles) documentation provides some basic default `RemoteSyncer` & `excludedFields` configurations.
 
-The [🌍 External providers](🌍-External-providers) documentation explains the usage of the different git platform providers.
+The [🌍 Providers](🌍-Providers) documentation explains the usage of the different git platform providers.
 
 ## Architecture
 
