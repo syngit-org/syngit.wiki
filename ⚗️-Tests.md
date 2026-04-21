@@ -35,8 +35,7 @@ The fixture implements a useful function `CreateOrUpdate(...)` that uses `.CtrlA
 ```go
 By("creating the RemoteUser for Developer")
 Expect(fx.Users.CreateOrUpdate(ctx, utils.Developer,
-	fx.NewRemoteUser(utils.Developer, "remoteuser-developer", false))).To(Succeed(),
-)
+	fx.NewRemoteUser(utils.Developer, "remoteuser-developer", false))).To(Succeed())
 ```
 
 The `.KAs()` can be use to create a ConfigMap for example:
