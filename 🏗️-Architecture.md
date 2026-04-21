@@ -11,9 +11,10 @@
   - [*RBAC checker webhook*](#rbac-checker-webhook)
   - [*Catcher webhooks*](#catcher-webhooks)
   - [*Conversion webhooks*](#conversion-webhooks)
-- [**The controller**](#the-controller)
+- [**The manager (controllers)**](#the-manager-controllers)
+- [**Code references**](#code-references)
 
-The syngit operator has 3 main components : the controller, the webhooks and the operator configuration (CRDs + ConfigMaps). This page explains the role of each component.
+The syngit operator has 3 main components : the manager, the webhooks and the operator configuration (CRDs + ConfigMaps). This page explains the role of each component.
 
 For now, all of the instances of this operator are only namespace scoped. Thus, it is not possible to catch cluster-wide resources.
 
@@ -25,7 +26,7 @@ For now, all of the instances of this operator are only namespace scoped. Thus, 
 
 ### CRDs
 
-There is 3 CRDs for now. The RemoteUser is used to connect to a remote git server. The RemoteUserBinding is used to bind the local Kubernetes user to some RemoteUser objects. And the RemoteSyncer defines the policies of how the operator should catch the objets, which objects to catch and what to do when they are catched.
+There is 4 CRDs for now. The RemoteUser is used to connect to a remote git server. The RemoteUserBinding is used to bind the local Kubernetes user to some RemoteUser objects. The RemoteTarget is used to define the upstream and the target where the object will be pushed. And the RemoteSyncer defines the policies of how the operator should catch the objets, which objects to catch and what to do when they are catched.
 
 #### RemoteUser
 
@@ -55,7 +56,7 @@ What are the permissions that must be given to the Personal Access Token?
 - write repositories
 - read user (if the annotation `github.syngit.io/auth.test: "true"` is defined)
 
-The annotations that starts by `github.syngit.io`, `gitlab.syngit.io`, etc. are managed by external git server providers [🌍 External providers](https://github.com/syngit-org/syngit/wiki/%F0%9F%8C%8D-External-providers).
+The annotations that starts by `github.syngit.io`, `gitlab.syngit.io`, etc. are managed by external git server providers [🌍 Providers](https://github.com/syngit-org/syngit/wiki/%F0%9F%8C%8D-Providers).
 
 #### RemoteTarget
 
@@ -160,19 +161,15 @@ Two ports needs to be opened on the nodes that are hosting the operator: 9443 & 
 
 The validation webhooks are aimed to validate the objects schema and some more precise field validation. For instance, in the RemoteSyncer object, if the `defaultUnauthorizedUserMode` is set to 'UseDefaultUserBind', then the `defaultRemoteUserRef` field must be defined.
 
-### Patterns webhook
+### Policies webhook
 
-The patterns webhook are used with the patterns annotations that allows users to automatically create and bind Syngit's objects.
+The policies webhook are used with some policies annotations (currently only one).
 
 #### RemoteUser association webhook
 
 In the RemoteUser, if the `syngit.io/remoteuserbinding.managed` annotation is set to 'true', then a RemoteUserBinding will be automatically created and the RemoteUser will be bound to the Kubernetes user who created the RemoteUser. If the RemoteUserBinding already exists, then the RemoteUser will be added to the list of `remoteUserRefs`.
 
 ![webhook-owner-remoteuser](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/reconcile-remoteuser.png?raw=true)
-
-#### RemoteSyncer RemoteTarget auto-binder
-
-In the RemoteSyncer, some annotations can be used to automatically create and bind RemoteTarget objects using the patterns.
 
 ### RBAC checker webhook
 
@@ -222,28 +219,16 @@ Why having one webhook path per RemoteSyncer?
 
 They are defined at the `CRD` level and the logic is defined in the `internal/webhooks` folder. It uses the [`kubebuilder` conversion implementation](https://book.kubebuilder.io/multiversion-tutorial/conversion).
 
-## The controller
+## The manager (controllers)
 
-The controller is the component that is responsible of the whole operator logic. It is a Pod(s) that is created with the syngit's docker image. It contains the webhooks and reconcile logic.
+The component is responsible of the whole operator logic. It is a Pod running the syngit's container image. It contains the webhooks and reconcile logic.
 
-Each syngit objects have an associated reconcile loop that watch for their changes. There is a reconcile loop that watch for the remote git server ConfigMaps changes. And there is also a reconcile loop that watch for the remote git server creds Secrets changes.
+Each syngit object have an associated reconcile loop that watch for their changes. There is a reconcile loop that watch for the remote git server ConfigMaps changes. And there is also a reconcile loop that watch for the remote git server creds Secrets changes.
 
 The resource catching process is the following:
-1. The catcher webhook catches the resources based on the filter setted in the `scopedResources`
+1. The catcher webhook catches the resources based on the filter set in the `scopedResources`
 3. The request is sent to the dynamic webhook handler.
 4. The dynamic webhook handler get the associated RemoteSyncer configuration.
-
-The next steps ares based on the retrieved RemoteSyncer configuration:
-
-5. Check if it is not a bypassed user ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L93)).
-6. Search for the associated RemoteUserBinding and search for the RemoteTargets that should be set to push the resources to ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L103)).
-7. Convert the resource to a YAML ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L111)).
-8. Send the YAML to the git pusher process ([code](https://github.com/syngit-org/syngit/blob/01f337530da4bfc934e5d51ea81d600b58f1ed41/internal/controller/webhook_request_checker.go#L120)).
-9. Get the repository and latest commit using the merge strategy set in each RemoteTarget ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L52)).
-9. Set the repository path ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L83)).
-10. Write the YAML file ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L89)).
-11. Commit & push the changes ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/git_pusher.go#L96-L107)).
-12. Apply/Delete the resource on the cluster only if the step 11 went well and the `CommitApply` mode is set ([code](https://github.com/syngit-org/syngit/blob/4b54d5359972733a5c1beaa159f4b0465f28cac9/internal/interceptor/webhook_request_checker.go#L140)).
 
 ![request-process](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/controller-process.png?raw=true)
 
@@ -256,6 +241,18 @@ Example of a RemoteSyncer process that is configure as CommitApply:
 Example of a RemoteSyncer process that is configure as CommitOnly:
 
 ![remote-syncer-commitonly](https://github.com/syngit-org/syngit/blob/main/img/wiki/conception/handle-configmap-commitonly.png?raw=true)
+
+## Code references
+
+Api references: [`api`](https://github.com/syngit-org/syngit/tree/main/pkg/api)
+Test environment: [`envtest`](https://github.com/syngit-org/syngit/tree/main/pkg/envtest)
+Syngit standard errors: [`errors`](https://github.com/syngit-org/syngit/tree/main/pkg/errors)
+Feature flags: [`feature`](https://github.com/syngit-org/syngit/tree/main/pkg/feature)
+Controllers: [`controller`](https://github.com/syngit-org/syngit/tree/main/internal/controller)
+Webhooks: [`webhook`](https://github.com/syngit-org/syngit/tree/main/internal/webhook)
+Catcher interception related pkg: [`interceptor`](https://github.com/syngit-org/syngit/tree/main/internal/interceptor)
+Files transformation related pkg: [`transformer`](https://github.com/syngit-org/syngit/tree/main/internal/transformer)
+Git related pkg: [`pusher`](https://github.com/syngit-org/syngit/tree/main/internal/pusher)
 
 ## Conclusion
 
