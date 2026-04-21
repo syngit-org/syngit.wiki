@@ -44,6 +44,7 @@ All the points are listed in the priority order (top is the most important).
 
 - [ ] Add the Helm values provider
 - [ ] Add the Flux HelmRelease provider
+- [ ] Add the Flux Kustomize provider
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
 - [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
 - [ ] Installation : add support for RAW manifest installation & kustomize installation
