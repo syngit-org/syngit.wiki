@@ -29,7 +29,7 @@ Deep dive into how do the operator works: [🏗️ Architecture](🏗️-Archite
 
 ## Contributing
 
-The [🤝 Contribute](🤝-Contribute) documentation explains how to contribute to the project. The [💻 Commands](💻-Commands) documentation explains the usage of the commands to build, run and tests Syngit.
+The [🤝 Contribute](🤝-Contribute) documentation explains how to contribute to the project.
 
 ## Roadmap
 
