@@ -49,7 +49,7 @@ This section is aimed to configure the resource catcher webhook. The entries are
 This section is aimed to configure the controller. The entries are prefixed by `controller:`
 | Entry           | Default value      | Role                                     |
 |-----------------|--------------|------------------------------------------------|
-| featureGates | `ResourceFinder=true` | The feature gates to enable or disable. Add a new feature gate after a comma in the same value (eg. `featureGates: ResourceFinder=true,MyFeatureGate=true`). |
+| featureGates | `ResourceFinder=true` | The feature gates to enable or disable. Add a new feature gate after a comma in the same value (eg. `featureGates: ResourceFinder=true,MyFeatureGate=true` or `--set controller.featureGates=ResourceFinder=true\,MyFeatureGate=true`). |
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
 | image.tag       | `v0.7.0`                    | The tag of the image.                          |
