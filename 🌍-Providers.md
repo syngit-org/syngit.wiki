@@ -20,16 +20,21 @@ The list of supported providers:
 - Github (only `github.com`): https://github.com/syngit-org/syngit-provider-github
 - Gitlab (`gitlab.com` and custom servers): https://github.com/syngit-org/syngit-provider-gitlab
 
-### Transformer providers
-
-The transformer providers code are in different Syngit project as well. However, they are called during the interception pipeline. Their usage can be found here: [`transformer`](https://github.com/syngit-org/syngit/tree/main/internal/transformer).
-
-### Installation
-
-The [💾 Installation#git-providers](https://github.com/syngit-org/syngit/wiki/💾-Installation#git-providers) documentation explains how to enable and customize the configuration of the platform providers. Transformer providers can simply being enabled with feature flags.
-
-### Usage
-
 You can see the list of supported features and how to use them in the documentation of each provider:
 - 📚 Github provider wiki: https://github.com/syngit-org/syngit-provider-github/wiki
 - 📚 Gitlab provider wiki: https://github.com/syngit-org/syngit-provider-gitlab/wiki
+
+### Mutator providers
+
+The mutator providers code are in different Syngit project as well. However, they are called during the interception pipeline. Their usage can be found here: [`mutator`](https://github.com/syngit-org/syngit/tree/main/internal/mutator).
+
+#### HelmValues
+
+- Source code: https://github.com/syngit-org/syngit-provider-helm
+- Feature gate: `HelmValuesMutation=true`
+- Usage: When running any `helm` command that is interacting with the release's `Secret`, syngit will intercept that secret to extract the user defined values. When `ResourceFinder` is enabled, syngit search for any existing `values.yaml` in the repo that has been pushed by syngit. When `ResourceFinder` is disabled, syngit creates the `values.yaml` file in `<namespace>/chart-values/sh.helm.release.v1.<release-name>.v1.yaml`.
+
+### Installation
+
+The [💾 Installation#providers](https://github.com/syngit-org/syngit/wiki/💾-Installation#providers) documentation explains how to enable and customize the configuration of the providers.
+
