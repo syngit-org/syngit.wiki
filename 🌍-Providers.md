@@ -32,7 +32,7 @@ The mutator providers code are in different Syngit project as well. However, the
 
 - Source code: https://github.com/syngit-org/syngit-provider-helm
 - Feature gate: `HelmValuesMutation=true`
-- Usage: When running any `helm` command that is interacting with the release's `Secret`, syngit will intercept that secret to extract the user defined values. When `ResourceFinder` is enabled, syngit search for any existing `values.yaml` in the repo that has been pushed by syngit. When `ResourceFinder` is disabled, syngit creates the `values.yaml` file in `<namespace>/chart-values/sh.helm.release.v1.<release-name>.v1.yaml`.
+- Usage: When running any `helm` command that is interacting with the release's `Secret`, syngit will intercept that secret to extract the user defined values. When `ResourceFinder` is enabled, syngit search for any existing `values.yaml` in the repo that has been pushed by syngit. When `ResourceFinder` is disabled, syngit creates the `values.yaml` file in `<namespace>/chart-values/sh.helm.release.v1.<release-name>.v1.yaml`. DO NOT FORGET to scope `secrets` in the `RemoteSyncer` in order to intercept the Helm release's secret.
 
 ### Installation
 
