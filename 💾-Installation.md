@@ -27,7 +27,7 @@ syngit is now installed on your cluster!
 To upgrade syngit operator, execute the following command:
 ```sh
 helm repo update syngit
-helm upgrade -n <SYNGIT_NAMESPACE> --version 0.6.0 syngit syngit/syngit
+helm upgrade -n <SYNGIT_NAMESPACE> --version 0.7.0 syngit syngit/syngit
 ```
 
 The upgrade is full automated. If there is a new `apiVersion` of the CRDs, then the old objects will be converted to the new `apiVersion` using conversion webhooks.
