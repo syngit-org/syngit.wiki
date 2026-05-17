@@ -4,7 +4,7 @@ This installation page explains the configuration of each way of the syngit inst
 
 ### Prerequisites
 
-cert-manager must be installed on the cluster. It can be installed on your own or by using the embedded chart (`certmanager.dependency.enabled=true`).
+cert-manager must be installed on the cluster.
 
 ### Install the chart
 
@@ -17,7 +17,7 @@ helm repo update syngit
 2. Install the operator
 You can customize the values before installing the Helm chart. The template can be found under `chart/x.x.x/values.yaml` and add the `-f values.yaml` flag. The `SYNGIT_NAMESPACE` variable can be any namespace on the cluster.
 ```sh
-helm install syngit syngit/syngit --version 0.6.0 -n <SYNGIT_NAMESPACE>
+helm install syngit syngit/syngit --version 0.7.0 -n <SYNGIT_NAMESPACE>
 ```
 
 syngit is now installed on your cluster!
@@ -49,10 +49,10 @@ This section is aimed to configure the resource catcher webhook. The entries are
 This section is aimed to configure the controller. The entries are prefixed by `controller:`
 | Entry           | Default value      | Role                                     |
 |-----------------|--------------|------------------------------------------------|
+| featureGates | `ResourceFinder=true` | The feature gates to enable or disable. Add a new feature gate after a comma in the same value (eg. `featureGates: ResourceFinder=true,MyFeatureGate=true`). |
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
-| image.tag       | `v0.6.0`                    | The tag of the image.                          |
-| image.featureGates | `ResourceFinder=true | The feature gates to enable or disable |
+| image.tag       | `v0.7.0`                    | The tag of the image.                          |
 | image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
 | replicas | `1`                           | The number of controller replicas. |
@@ -66,7 +66,10 @@ Choose to install the CRDs with Helm of to manually add them. At the root of the
 |-----------------|----------------|--------------------------------------------------------------------|
 | crds.enabled      | `true`         | Install the CRDs / Update the CRDs without losing the current data |
 
-#### Git providers
+#### Providers
+
+##### Git providers
+
 Choose which git providers default configuration are installed. The entries are prefixed by `providers:`. Each provider runs in a unique `Pod`. The `providers.controller` values apply to all of the pods of the providers.
 | Entry       | Default value | Role                                          |
 |-------------|---------------|-----------------------------------------------|
@@ -82,6 +85,11 @@ Choose which git providers default configuration are installed. The entries are 
 | controller.resources   | Default Kubebuilder resources. | The requests and limits for CPU and memory.   |
 | controller.tolerations | `[]`                           | The toleration of the pods of the providers controllers. |
 
+##### Mutator providers
+
+The mutator providers can be enabled using the feature gates `controller.featureGates`. List of the mutator providers:
+- Helm Values: `HelmValuesMutation=true`.
+
 #### End-user roles
 
 Syngit provides default roles for the end-users. They are installed by default. It can be disabled by switching the `installEndUserRoles` value to `false`.
@@ -94,16 +102,9 @@ Syngit provides default configuration to increase the user-friendliness of the o
 |-------------|---------------|-----------------------------------------------|
 | defaultExcludedFields.enabled | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
 
-#### Cert-manager embedded installation
-
-Syngit provides an embedded cert-manager chart to install the cert-manager controller (and not the CRD that should be installed manually: https://github.com/cert-manager/cert-manager/releases/download/v1.19.1/cert-manager.crds.yaml)
-
-| Entry       | Default value | Role                                          |
-|-------------|---------------|-----------------------------------------------|
-| certmanager.dependency.enabled | `false` | Install the cert-manager chart v1.19.1. |
-
 ### Old versions
 
+- [0.6.x](💾-Installation-v0.6)
 - [0.5.x](💾-Installation-v0.5)
 - [0.4.x](💾-Installation-v0.4)
 - [0.3.x](💾-Installation-v0.3)
