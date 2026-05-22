@@ -40,11 +40,16 @@ All the points are listed in the priority order (top is the most important).
 ## v0.6
 - [x] Custom CRDs columns
 
+## v0.7
+- [x] Add the Helm values provider
+
 </details>
 
-- [ ] Add the Helm values provider
 - [ ] Add the Flux HelmRelease provider
 - [ ] Add the Flux Kustomize provider
+- [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
+
+- [ ] Repositories caching
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
 - [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
 - [ ] Installation : add support for RAW manifest installation & kustomize installation
@@ -60,6 +65,5 @@ All the points are listed in the priority order (top is the most important).
 
 - [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
 - [ ] Push the ServiceAccounts mutations to git **as** the user who has initiated the request
-- [ ] Create ClusterWideRemoteSyncer (discussion in architecture discussion issue)
 - [ ] Commit indexer: save commits in the controller's PVC that can be useful in case of git server disconnection
 - [ ] Initiate the `remotesyncer-from-git` project: a cli that get the data from the git repo to output a `RemoteSyncer` that the exact same resources
