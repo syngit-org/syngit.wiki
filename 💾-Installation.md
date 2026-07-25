@@ -91,7 +91,7 @@ The mutator providers can be enabled using the feature gates `controller.feature
 - Helm Values: `HelmValuesMutation=true`.
 - Flux HelmRelease: `FluxHelmRelease=true`.
 
-To enable multiple of them using the raw `helm` command, please do `helm install syngit syngit/syngit --set-string 'controller.featureGates=FirstFeature=true\,SecondFeatue=true'
+To enable multiple of them using the raw `helm` command, please do `helm install syngit syngit/syngit --set-string 'controller.featureGates=FirstFeature=true\,SecondFeatue=true'`
 
 #### End-user roles
 
