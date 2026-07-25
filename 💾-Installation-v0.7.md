@@ -4,7 +4,7 @@ This installation page explains the configuration of each way of the syngit inst
 
 ### Prerequisites
 
-cert-manager must be installed on the cluster. It can be installed on your own or by using the embedded chart (`certmanager.dependency.enabled=true`).
+cert-manager must be installed on the cluster.
 
 ### Install the chart
 
@@ -49,10 +49,10 @@ This section is aimed to configure the resource catcher webhook. The entries are
 This section is aimed to configure the controller. The entries are prefixed by `controller:`
 | Entry           | Default value      | Role                                     |
 |-----------------|--------------|------------------------------------------------|
+| featureGates | `ResourceFinder=true` | The feature gates to enable or disable. Add a new feature gate after a comma in the same value (eg. `featureGates: ResourceFinder=true,MyFeatureGate=true` or `--set controller.featureGates=ResourceFinder=true\,MyFeatureGate=true`). |
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
 | image.tag       | `v0.7.2`                    | The tag of the image.                          |
-| image.featureGates | `ResourceFinder=true | The feature gates to enable or disable |
 | image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
 | replicas | `1`                           | The number of controller replicas. |
@@ -66,21 +66,29 @@ Choose to install the CRDs with Helm of to manually add them. At the root of the
 |-----------------|----------------|--------------------------------------------------------------------|
 | crds.enabled      | `true`         | Install the CRDs / Update the CRDs without losing the current data |
 
-#### Git providers
+#### Providers
+
+##### Git providers
+
 Choose which git providers default configuration are installed. The entries are prefixed by `providers:`. Each provider runs in a unique `Pod`. The `providers.controller` values apply to all of the pods of the providers.
 | Entry       | Default value | Role                                          |
 |-------------|---------------|-----------------------------------------------|
 | gitlab.enabled      | `false`       | Install the gitlab provider deployment.     |
 | gitlab.image.prefix    | `ghcr.io/syngit-org`      | The repository where the image is stored.      |
 | gitlab.image.name      | `syngit-provider-gitlab-controller`  | The name of the image.     |
-| gitlab.image.tag       | `v0.2.1`                    | The tag of the image.              |
+| gitlab.image.tag       | `v0.3.0`                    | The tag of the image.              |
 | github.enabled      | `false`       | Install the github provider deployment.     |
 | github.image.prefix    | `ghcr.io/syngit-org`      | The repository where the image is stored.      |
 | github.image.name      | `syngit-provider-github-controller`  | The name of the image.     |
-| github.image.tag       | `v0.1.0`                    | The tag of the image.              |
+| github.image.tag       | `v0.2.0`                    | The tag of the image.              |
 | controller.securityContext | The recommended values provided by [Kubernetes](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) for a restricted cluster. | The security context. |
 | controller.resources   | Default Kubebuilder resources. | The requests and limits for CPU and memory.   |
 | controller.tolerations | `[]`                           | The toleration of the pods of the providers controllers. |
+
+##### Mutator providers
+
+The mutator providers can be enabled using the feature gates `controller.featureGates`. List of the mutator providers:
+- Helm Values: `HelmValuesMutation=true`.
 
 #### End-user roles
 
@@ -93,14 +101,6 @@ Syngit provides default configuration to increase the user-friendliness of the o
 | Entry       | Default value | Role                                          |
 |-------------|---------------|-----------------------------------------------|
 | defaultExcludedFields.enabled | `true` | Provide a ConfigMap to exclude unwanted fields from every intercepted objects (`.status`, `.metadata.generation`, etc...). |
-
-#### Cert-manager embedded installation
-
-Syngit provides an embedded cert-manager chart to install the cert-manager controller (and not the CRD that should be installed manually: https://github.com/cert-manager/cert-manager/releases/download/v1.19.1/cert-manager.crds.yaml)
-
-| Entry       | Default value | Role                                          |
-|-------------|---------------|-----------------------------------------------|
-| certmanager.dependency.enabled | `false` | Install the cert-manager chart v1.19.1. |
 
 ### Old versions
 
