@@ -93,7 +93,7 @@ The mutator providers can be enabled using the feature gates `controller.feature
 
 To enable multiple of them using the raw `helm` command, please do:
 ```
-helm install syngit syngit/syngit --set-string 'controller.featureGates=FirstFeature=true\,SecondFeatue=true'
+helm install syngit syngit/syngit --set-string 'controller.featureGates=FirstFeature=true\,SecondFeature=true'
 ```
 
 #### End-user roles
