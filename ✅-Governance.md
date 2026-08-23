@@ -1,7 +1,5 @@
 ## Release management
 
-syngit follow the G0R0C0 principles.
-
 The first digit represents a major version. A version can be considered as major when a new way to use the operator is implemented (with new features that needs to be used in another way or in a different way).
 
 The second digit represents a minor version. A version can be considered as minor when new features are implemented.
