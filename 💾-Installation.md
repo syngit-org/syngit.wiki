@@ -17,7 +17,7 @@ helm repo update syngit
 2. Install the operator
 You can customize the values before installing the Helm chart. The template can be found under `chart/x.x.x/values.yaml` and add the `-f values.yaml` flag. The `SYNGIT_NAMESPACE` variable can be any namespace on the cluster.
 ```sh
-helm install syngit syngit/syngit --version 0.8.0 -n <SYNGIT_NAMESPACE>
+helm install syngit syngit/syngit --version 0.9.1 -n <SYNGIT_NAMESPACE>
 ```
 
 syngit is now installed on your cluster!
@@ -27,7 +27,7 @@ syngit is now installed on your cluster!
 To upgrade syngit operator, execute the following command:
 ```sh
 helm repo update syngit
-helm upgrade -n <SYNGIT_NAMESPACE> --version 0.8.0 syngit syngit/syngit
+helm upgrade -n <SYNGIT_NAMESPACE> --version 0.9.1 syngit syngit/syngit
 ```
 
 The upgrade is full automated. If there is a new `apiVersion` of the CRDs, then the old objects will be converted to the new `apiVersion` using conversion webhooks.
@@ -52,7 +52,7 @@ This section is aimed to configure the controller. The entries are prefixed by `
 | featureGates | `ResourceFinder=true` | The feature gates to enable or disable. Add a new feature gate after a comma in the same value (eg. `featureGates: ResourceFinder=true,MyFeatureGate=true` or `--set controller.featureGates=ResourceFinder=true\,MyFeatureGate=true`). |
 | image.prefix    | `ghcr.io/syngit-org`          | The repository where the image is stored.      |
 | image.name      | `syngit`                   | The name of the image.                         |
-| image.tag       | `v0.8.0`                    | The tag of the image.                          |
+| image.tag       | `v0.9.1`                    | The tag of the image.                          |
 | image.imagePullSecrets       | `{}`            | A list of secret reference              |
 | image.imagePullPolicy       | ` `            | The image pull policy              |
 | replicas | `1`                           | The number of controller replicas. |
@@ -90,6 +90,7 @@ Choose which git providers default configuration are installed. The entries are 
 The mutator providers can be enabled using the feature gates `controller.featureGates`. List of the mutator providers:
 - Helm Values: `HelmValuesMutation=true`.
 - Flux HelmRelease: `FluxHelmRelease=true`.
+- SopsEncryption: `SopsEncryption=true`. 
 
 To enable multiple of them using the raw `helm` command, please do:
 ```
@@ -110,6 +111,7 @@ Syngit provides default configuration to increase the user-friendliness of the o
 
 ### Old versions
 
+- [0.8.x](💾-Installation-v0.8)
 - [0.7.x](💾-Installation-v0.7)
 - [0.6.x](💾-Installation-v0.6)
 - [0.5.x](💾-Installation-v0.5)
