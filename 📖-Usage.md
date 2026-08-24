@@ -45,7 +45,7 @@ stringData:
 
 And we have the `RemoteUser`. The email must be specified, it will be used when creating a commit.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteUser
 metadata:
   name: user1-github
@@ -58,7 +58,7 @@ spec:
 
 Then, we need to bind our Git user (represented by the `RemoteUser` object) to our own Kubernetes user. To do so, we will use a `RemoteUserBinding` object. You will be able to specify many Git users bind to one Kubernetes user. Why many? Because a Kubernetes user can have an account on `github.com`, `gitlab.com`, `my-custom-git-server.com`, ... All of these Git user that are on different platforms must be attached to the same Kubernetes user since they are the same person.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteUserBinding
 metadata:
   name: user1
@@ -74,7 +74,7 @@ spec:
 
 syngit provides a way to automatically generate a `RemoteUserBinding` (and automatically adds `remoteRefs` when creating new `RemoteUser` resource) by specifying the `metadata.annotations["syngit.io/remoteuserbinding.managed"]: "true"` in the `RemoteUser`. This option automatically attaches the `RemoteUser` to the Kubernetes user who has just created this same `RemoteUser`.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteUser
 metadata:
   name: auto-rub-sample
@@ -84,7 +84,7 @@ metadata:
 ```
 will results as creating this `RemoteUserBinding`:
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteUserBinding
 metadata:
   name: associated-rub-user1-k8s
@@ -102,7 +102,7 @@ The resources interception logic is made in the `RemoteSyncer` object. You will 
 
 In the following example, we want to intercept the creation or update of the ConfigMaps and the Deployments resources of the default namespace.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -132,7 +132,7 @@ We can think that, *obviously*, the raw YAML manifest of the intercepted resourc
 
 <img src="https://raw.githubusercontent.com/syngit-org/syngit/refs/heads/main/img/wiki/usage/demo-configmap-full-fiels.png" width="900" />
 
-Hopefully, Syngit provides three ways to remove these unwanted fields: the `excludedFields` & `excludedFieldsConfig` options of the `RemoteSyncer` and the cluster default excluded fields `ConfigMap`. By default, the chart installation provide a `ConfigMap` (must be created in the syngit's namespace):
+Hopefully, Syngit provides three ways to remove these unwanted fields: the `excludedFields` & `excludedFieldsConfigMapsRef` options of the `RemoteSyncer` and the cluster default excluded fields `ConfigMap`. By default, the chart installation provide a `ConfigMap` (must be created in the syngit's namespace):
 
 ```yaml
 apiVersion: v1
@@ -160,7 +160,7 @@ Thanks to this cluster default `ConfigMap`, this YAML will be committed & pushed
 
 There is two other ways of achieving this by using the `excludedFields` option in our `RemoteSyncer`:
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -178,15 +178,15 @@ spec:
 
 We can also put all of our `excludedFields` in a ConfigMap that should respect [this](https://github.com/syngit-org/syngit/wiki/%F0%9F%94%A7-Resources-Definition#default-excluded-fields-configuration) configuration. And use this ConfigMap in our `RemoteSyncer`.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
   namespace: default
 spec:
   ...
-  excludedFieldsConfig:
-    name: default-excluded-fields-config
+  excludedFieldsConfigMapsRef:
+    - name: default-excluded-fields-config
   ...
 ```
 
@@ -198,7 +198,7 @@ Otherwise, there is 2 options:
 1. `defaultUnauthorizedUserMode: Block`: it will deny all the requests that have been made by a Kubernetes user that does not respects the above's conditions;
 2. `defaultUnauthorizedUserMode: UseDefaultUser`: if the request has been made by a Kubernetes user that does not respects the above's conditions, then the `defaultUser` will be used. A default user is a `RemoteUser`.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -215,7 +215,7 @@ spec:
 
 We specify the remote repository and the branch with the `remoteRepository` and the `defaultBranch` fields. Also, we can specify the root path for all of the scoped objects (`rootPath`).
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -230,7 +230,7 @@ spec:
 
 Then, suppose that we want to commit the change on the upstream git repository **AND** apply the resource. Also, all of the users will push on the same branch.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -252,7 +252,7 @@ The annotation is necessary to automatically setup the `RemoteTarget` object tha
 
 Our goal is to have a single source of truth: the git repository. syngit pushes the resources on the git repository. You can either choose to commit **&** then apply the resource on the cluster (`strategy: CommitApply`) **OR** commit **only** (`strategy: CommitOnly`). For our purpose, we want to commit only and let our FluxCD/ArgoCD apply the resource on the cluster from the git repository we just pushed on.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -265,7 +265,7 @@ spec:
 
 Supposed that we already set `defaultUnauthorizedUserMode: Block`. Which means that only the users that have a `RemoteUser` associated can commit & push on the git repository. The FluxCD/ArgoCD service account does not have a `RemoteUser` associated (**and we do not want to!**). It is normal since we do not want them to push on git. Nevertheless, we want them to actually apply the resource on the cluster. To do so, we tell to syngit that these service accounts are allowed to bypass the whole process.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
