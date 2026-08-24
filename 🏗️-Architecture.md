@@ -251,7 +251,9 @@ Example of a RemoteSyncer process that is configure as CommitOnly:
 - Controllers: [`controller`](https://github.com/syngit-org/syngit/tree/main/internal/controller)
 - Webhooks: [`webhook`](https://github.com/syngit-org/syngit/tree/main/internal/webhook)
 - Catcher interception related pkg: [`interceptor`](https://github.com/syngit-org/syngit/tree/main/internal/interceptor)
-- Files transformation related pkg: [`transformer`](https://github.com/syngit-org/syngit/tree/main/internal/transformer)
+- Provider mutation related pkg: [`mutator`](https://github.com/syngit-org/syngit/tree/main/internal/mutator)
+- Filesystem & path builder related pkg: [`walker`](https://github.com/syngit-org/syngit/tree/main/internal/walker)
+- Policy related pkg: [`policy`](https://github.com/syngit-org/syngit/tree/main/internal/policy)
 - Git related pkg: [`pusher`](https://github.com/syngit-org/syngit/tree/main/internal/pusher)
 
 ## Conclusion
