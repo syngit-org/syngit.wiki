@@ -358,7 +358,7 @@ spec:
       name: age-secret
 ```
 
-## ClusterWideResourceSyncer
+## ClusterWideRemoteSyncer
 
 The specs are a direct extension of the `RemoteSyncer` specs. A few fields are added.
 
