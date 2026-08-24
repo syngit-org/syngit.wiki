@@ -25,7 +25,7 @@ Even for a cluster admin, configuring `RemoteTargets` and make the bind in the `
 To ensure that users are not updating `RemoteUserBinding` themselves, they can specify this policy as the annotation of their `RemoteUser`.
 
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteUser
 metadata:
   name: remoteuser-sample
@@ -43,7 +43,7 @@ At least one `RemoteTarget` must exists and being associated to the user in the 
 
 Example 1:
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -57,7 +57,7 @@ In this example, the policy creates a single `RemoteTarget` targeting the same r
 
 Example 2:
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -70,7 +70,7 @@ spec:
 ```
 In this example, the policy creates two `RemoteTarget`. Both targeting the same repository but one targets the "first-branch" and the second one targets the "second-branch". Also, as you can see, the `targetStrategy` is set to "MultipleTarget". Therefore the resource will be commited and pushed to both of the branch at the same time. If you still want to set the `targetStrategy` to "OneTarget", then you must use the `remoteTargetSelector` field.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -89,7 +89,7 @@ spec:
 Maybe you want to have one specific branch per user. Hopefully, Syngit provides a policy for this use case.
 
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -104,7 +104,7 @@ In this scenario, one `RemoteTarget` is created for each user that have a `Remot
 
 For instance, the user "devops-a" creates a `Deployment` that is intercepted by a `RemoteSyncer` that uses this policy. If it does not already exists, a `RemoteTarget` with these specs will be created:
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteTarget
 metadata:
   labels:
@@ -122,7 +122,7 @@ It will be added to the `remoteTargetRefs` list of the `RemoteUserBinding` that 
 
 Both of the two "RemoteTarget policies" can be used as the same time.
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
