@@ -21,8 +21,13 @@ stringData:
 
 ## RemoteUser
 
+Required:
+- `spec.gitBaseDomainFQDN`
+- `spec.email`
+- `spec.secretRef`
+
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteUser
 metadata:
   name: remoteuser-sample
@@ -43,8 +48,14 @@ spec:
 
 ## RemoteTarget
 
+Required:
+- `spec.upstreamRepository`
+- `spec.upstreamBranch`
+- `spec.targetRepository`
+- `spec.targetBranch`
+
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteTarget
 metadata:
   name: remotetarget-sample
@@ -70,6 +81,7 @@ spec:
   # branch.
   targetBranch: main
 
+  # [Optional]
   # The mergeStrategy defines the strategy that must be used to get
   # the commits from the upstream. It must be empty if the target
   # repository and branch are the same.
@@ -88,8 +100,12 @@ spec:
 
 ## RemoteUserBinding
 
+Required:
+- `spec.subject`
+- `spec.remoteUserRefs`
+
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteUserBinding
 metadata:
   name: remoteuserbinding-sample
@@ -148,8 +164,15 @@ data:
 
 ## RemoteSyncer
 
+Required:
+- `spec.remoteRepository`
+- `spec.defaultBranch`
+- `spec.scopedResources`
+- `spec.strategy`
+- `spec.targetStrategy`
+
 ```yaml
-apiVersion: syngit.io/v1beta4
+apiVersion: syngit.io/v1beta5
 kind: RemoteSyncer
 metadata:
   name: remotesyncer-sample
@@ -162,6 +185,21 @@ spec:
   # The branch where the changes will be pushed if the pushMode field
   # is set to "SameBranch" or used for the "defaultUser"
   defaultBranch: main
+
+  # The scopedResources field scope the Kubernetes resources that will be catched.
+  # If specified, the objectSelector field reduce the catched scope.
+  # If setted, the repoPath specify the absolute path in the remote git repository
+  # where the YAML of the resources will be pushed.
+  # e.g. include all the configmaps with the label "app: test-config-map"
+  scopedResources:
+    objectSelector:
+      matchLabels:
+        app: test-config-map
+    rules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      resources: ["configmaps"]
+      operations: ["CREATE", "UPDATE"]
 
   # The strategy field specify if the applied Kubernetes object must be
   # commited and applied (CommitApply) OR only commited (CommitOnly) and blocked
@@ -178,28 +216,18 @@ spec:
   #                   be only one or multiple).
   targetStrategy: OneTarget
 
-  # If set to 'Block', the defaultUnauthorizedUserMode field will block all the
-  # resources to the Kubernetes API if the user that have applied the resource
-  # does not have an associated RemoteUserBinding in the same namespace.
-  # It will be blocked because the controller cannot pushes the resource on the
-  # Git repository without the connection configuration.
-  # Can be set to 'UseDefaultUser' only if the defaultUser field is specified.
-  defaultUnauthorizedUserMode: Block
+  # [Optional]
+  # The remoteTargetSelector is a label selector that will be used when
+  # the search algorithm will try to find the RemoteTarget(s) that have
+  # the same upstream repo & branch
+  remoteTargetSelector:
+    matchLabels:
+      "my-label-key": "my-label-value"
 
-  # The scopedResources field scope the Kubernetes resources that will be catched.
-  # If specified, the objectSelector field reduce the catched scope.
-  # If setted, the repoPath specify the absolute path in the remote git repository
-  # where the YAML of the resources will be pushed.
-  # e.g. include all the configmaps with the label "app: test-config-map"
-  scopedResources:
-    objectSelector:
-      matchLabels:
-        app: test-config-map
-    rules:
-    - apiGroups: [""]
-      apiVersions: ["v1"]
-      resources: ["configmaps"]
-      operations: ["CREATE", "UPDATE"]
+  # [Optional]
+  # The defaultBlockAppliedMessage field represent the message that the webhook will
+  # output if the resource is not applied (commitProcess: CommitOnly).
+  defaultBlockAppliedMessage: "The resource has correctly been pushed to the Git repo."
 
   # [Optional]
   # The excludedFields field is a selection of key/entry of the Kubernetes object
@@ -221,14 +249,15 @@ spec:
     - metadata.resourceVersion
 
   # [Optional]
-  # The excludedFieldsConfig is a reference to a ConfigMap. The configuration
-  # will be loaded from the "excludedFields" key of the ConfigMap.
+  # The excludedFieldsConfigMapsRef are references to ConfigMaps. The configuration
+  # will be loaded from the "excludedFields" key of each ConfigMaps.
   # Like the field above, it is a selection of key/entry of the Kubernetes
   # object that will not be pushed on the remote git repository. They will be
   # removed from the final YAML file before pushing to the remote Git repository.
   # It can be used in addition to the "excludedFields" field
-  excludedFieldsConfig:
-    name: default-excluded-fields-config
+  excludedFieldsConfigMapsRef:
+    - name: default-excluded-fields-config
+      namespace: syngit
 
   # [Optional]
   # The rootPath field specify the absolute root path in the remote git repository
@@ -242,9 +271,35 @@ spec:
   resourceFinder: true
 
   # [Optional]
-  # The defaultBlockAppliedMessage field represent the message that the webhook will
-  # output if the resource is not applied (commitProcess: CommitOnly).
-  defaultBlockAppliedMessage: "The resource has correctly been pushed to the Git repo."
+  # The remoteUserBindingSelector is a label selector that will be used when
+  # the search algorithm will try to find the RemoteUserBinding that belongs
+  # to the Kubernetes user.
+  remoteUserBindingSelector:
+    matchLabels:
+      "my-label-key": "my-label-value"
+
+  # [Optional]
+  # The bypassInterceptionSubjects field is a list of Kubernetes subjects
+  # (ServiceAccount or User) that can apply the resource but must not commit them.
+  # e.g. the ServiceAccount of argocd:
+  # We don't want it to push the changes to the remote git repository
+  bypassInterceptionSubjects:
+  - kind: ServiceAccount
+    name: system:serviceaccount:argocd:argocd-application-controller
+    namespace: argocd
+
+  # [Optional]
+  # When set to true, bypassAllServiceAccounts lets any ServiceAccount
+  # do the action on the resource by bypassing the syngit git process.
+  bypassAllServiceAccounts: false
+
+  # If set to 'Block', the defaultUnauthorizedUserMode field will block all the
+  # resources to the Kubernetes API if the user that have applied the resource
+  # does not have an associated RemoteUserBinding in the same namespace.
+  # It will be blocked because the controller cannot pushes the resource on the
+  # Git repository without the connection configuration.
+  # Can be set to 'UseDefaultUser' only if the defaultUser field is specified.
+  defaultUnauthorizedUserMode: Block
 
   # [Optional]
   # The defaultRemoteUserRef field is a reference to a RemoteUser object.
@@ -268,30 +323,19 @@ spec:
     name: default-remote-target
 
   # [Optional]
-  # The remoteUserBindingSelector is a label selector that will be used when
-  # the search algorithm will try to find the RemoteUserBinding that belongs
-  # to the Kubernetes user.
-  remoteUserBindingSelector:
-    matchLabels:
-      "my-label-key": "my-label-value"
+  # defaultPushErrorBehavior is used to define the default behavior
+  # when the commit cannot be push to the git repository. It could be
+  # for any reason (eg. connection timeout, push race condition, ...).
+  # A push is considered in error state when the .spec.pushErrorRetryNumber
+  # is reached. Can be one of these values:
+  # - "Block": blocks the action on the kubernetes resource
+  # - "Pass": the action on the kubernetes resource is applied
+  defaultPushErrorBehavior: Block
 
   # [Optional]
-  # The remoteTargetSelector is a label selector that will be used when
-  # the search algorithm will try to find the RemoteTarget(s) that have
-  # the same upstream repo & branch
-  remoteTargetSelector:
-    matchLabels:
-      "my-label-key": "my-label-value"
-
-  # [Optional]
-  # The bypassInterceptionSubjects field is a list of Kubernetes subjects
-  # (ServiceAccount or User) that can apply the resource but must not commit them.
-  # e.g. the ServiceAccount of argocd:
-  # We don't want it to push the changes to the remote git repository
-  bypassInterceptionSubjects:
-  - kind: ServiceAccount
-    name: system:serviceaccount:argocd:argocd-application-controller
-    namespace: argocd
+  # pushErrorRetryNumber is the maximum number of push retry that will
+  # be done when a push error happens.
+  pushErrorRetryNumber: 0
 
   # [Optional]
   # The certificate of the remote git server stored in a Secret object
@@ -303,9 +347,51 @@ spec:
   # Git push by skipping the tls verify
   insecureSkipTlsVerify: false
 
+  # [Optional]
+  # The sops field is used to configure the SOPS provider for syngit.
+  # The referenced secret should contain the key to encrypt the resource.
+  # The scoped resources that should be encrypted are directly retrieved
+  # from the .sops.yaml of the git repository.
+  sops:
+    enabled: false
+    secretRef:
+      name: age-secret
+```
+
+## ClusterWideResourceSyncer
+
+The specs are a direct extension of the `RemoteSyncer` specs. A few fields are added.
+
+Required:
+- `spec.identityStoreNamespace`
+
+```yaml
+apiVersion: syngit.io/v1beta5
+kind: ClusterWideRemoteSyncer
+metadata:
+  name: clusterwideremotesyncer-sample
+spec:
+
+  # identityStoreNamespace is the namespace holding the RemoteUserBindings that
+  # map Kubernetes users to their git identity for this syncer. It is also where
+  # the policy-managed RemoteTargets are created. Creating a ClusterWideRemoteSyncer
+  # requires the user to be allowed to list RemoteUserBindings of that namespace.
+  identityStoreNamespace: default
+
+  # [Optional]
+  # namespaceSelector selects the namespaces whose resources are intercepted.
+  # An empty or unset selector matches every namespace. Cluster-scoped resources
+  # matching .spec.scopedResources.rules are always intercepted, whatever this
+  # selector says.
+  namespaceSelector:
+    matchExpressions:
+    - key: kubernetes.io/metadata.name
+      operator: In
+      values: ["default", "team-a"]
 ```
 
 ## Old versions
 
+- [v1beta4](🔧-Resources-Definition-v1beta4)
 - [v1beta3](🔧-Resources-Definition-v1beta3)
 - [v1beta2](🔧-Resources-Definition-v1beta2)
