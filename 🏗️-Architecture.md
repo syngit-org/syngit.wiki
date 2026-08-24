@@ -230,7 +230,7 @@ The resource catching process is the following:
 3. The request is sent to the dynamic webhook handler.
 4. The dynamic webhook handler get the associated RemoteSyncer configuration.
 
-![request-process](https://github.com/user-attachments/assets/c80770b0-8df4-484a-8a99-6ede908fcdda")
+![request-process](https://github.com/user-attachments/assets/c80770b0-8df4-484a-8a99-6ede908fcdda)
 
 By default, if any error occurred when committing or pushing the changes, the process prevent the resource to be updated on the cluster (for any operations: CREATE, UPDATE & DELETE).
 
