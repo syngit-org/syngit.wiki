@@ -14,7 +14,7 @@
 
 ## [🙌 Default profiles](🙌-Default-Profiles)
 
-## [🛡️ RBAC management](🛡️-RBAC-hardening)
+## [🛡️ RBAC hardening](🛡️-RBAC-hardening)
 
 ## [🏗️ Architecture](🏗️-Architecture)
 
