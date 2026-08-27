@@ -35,7 +35,7 @@ metadata:
 
 When creating the `RemoteUser`, the policy will create a `RemoteUserBinding` for the user who have applied the `RemoteUser` object (by setting the `spec.subject` to the username). If the `RemoteUserBinding` already exists for this user, then it will add the `RemoteUser` reference in the `spec.remoteUserRefs` list. If the `RemoteUser` with this policy set as "true" is deleted, then it is remove from the `spec.remoteUserRefs` of the associated `RemoteUserBinding`.
 
-Good to know: suppose than an user "A" set the policy as "true" on the `RemoteUser` "A". If an user "B" tries to set the `RemoteUserBinding` of the user "A" as "false", the webhook will throw an error because the `RemoteUser` is already associated with an existing `RemoteUserBinding`.
+Good to know: suppose than an user "A" set the policy as "true" on the `RemoteUser` "A". If an user "B" tries to set the policy of the `RemoteUser` of the user "A" as "false", the webhook will throw an error because the `RemoteUser` is already associated with an existing `RemoteUserBinding` bound to another user.
 
 ### Managed mutual `RemoteTarget` for the same repository
 
