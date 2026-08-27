@@ -10,7 +10,7 @@ There is two main reasons of using policies.
 
 ### RBAC hardening
 
-In a cluster, developers and devops of a team are not supposed to be able to modify `RemoteTargets` or even worse, `RemoteUserBindings` that belongs to another user (as explained in the [🛡️ RBAC management](https://github.com/syngit-org/syngit/wiki/%F0%9F%9B%A1%EF%B8%8F-RBAC-management) documentation).
+In a cluster, developers and devops of a team are not supposed to be able to modify `RemoteTargets` or even worse, `RemoteUserBindings` that belongs to another user (as explained in the [🛡️ RBAC hardening](https://github.com/syngit-org/syngit/wiki/%F0%9F%9B%A1%EF%B8%8F-RBAC-hardening) documentation).
 
 Therefore, policies allows these users to configure their **own** `RemoteTargets` & `RemoteUserBinding` (and not the ones that belongs to other users).
 
