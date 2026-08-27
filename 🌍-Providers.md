@@ -39,19 +39,26 @@ spec:
         owner: helm
 ```
 
-#### HelmValues
+#### Helm Values
 
 - Source code: https://github.com/syngit-org/syngit-provider-helm
 - Feature gate: `HelmValuesMutation=true`
 - Annotation to use in the `RemoteSyncer`: `"helm.syngit.io/helm-values": "enabled"`
 - Usage: When running any `helm` command that is interacting with the release's `Secret`, syngit will intercept that secret to extract the user defined values. When `ResourceFinder` is enabled, syngit search for any existing file that starts by `syngit.resource-finder/v1: <namespace>/sh.helm.release.v1.<release-name>.v1`. When `ResourceFinder` is disabled, syngit creates the `values.yaml` file in `<namespace>/chart-values/sh.helm.release.v1.<release-name>.v1.yaml`. DO NOT FORGET to scope `secrets` in the `RemoteSyncer` in order to intercept the Helm release's secret.
 
-#### FluxHelmValues
+#### Flux HelmRelease
 
 - Source code: https://github.com/syngit-org/syngit-provider-flux
 - Feature gate: `FluxHelmRelease=true`
 - Annotation to use in the `RemoteSyncer`: `"flux.syngit.io/helm-release": "enabled"`
 - Usage: When running any `helm` command that is interacting with the release's `Secret`, syngit will intercept that secret to convert it as a Flux `HelmRelease`. When `ResourceFinder` is enabled, syngit search for any existing `HelmRelease` in the git repository that matches the name and namespace of the release. When `ResourceFinder` is disabled, syngit creates the `<namespace>/helm.toolkit.fluxcd.io/v2/helmrelease/<release_name>.yaml` file. DO NOT FORGET to scope `secrets` in the `RemoteSyncer` in order to intercept the Helm release's secret.
+
+#### SOPS
+
+- Source code: https://github.com/syngit-org/syngit-provider-sops
+- Feature gate: `SOPSEncryption=true`
+- Field to use in the `RemoteSyncer`: `spec.sops.enabled: "true"`
+- Usage: When creating or updating a Kubernetes resource, syngit will read `.sops.yaml` file at the root path of the repository and apply the rules. If the resource is subject to a rule, then the encryption happens using the `spec.sops.secretRef` encryption key and the encrypted resource is commited/pushed.
 
 ### Installation
 
