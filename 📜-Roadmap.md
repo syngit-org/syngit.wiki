@@ -5,13 +5,9 @@ All the points are listed in the priority order (top is the most important).
 - [ ] Add the Flux Kustomize provider
 
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
-- [ ] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
 - [ ] Installation : add support for RAW manifest installation & kustomize installation
-- [ ] Let bypass all ServiceAccounts by default field (`.spec.bypassAllServiceAccounts: "true"`)
-- [ ] Ability to choose the git push error default behavior
 - [ ] Retry when failed to push because of a locked mutex
 - [ ] Support for ssh connection
-- [ ] Ability to bind a RemoteUser from another namespace
 - [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
 - [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
 
@@ -28,6 +24,10 @@ All the points are listed in the priority order (top is the most important).
 
 - [x] Create ClusterWideRemoteSyncer
 - [x] SOPS provider
+- [x] Use multiple `excludedFieldsConfigs` in the `RemoteSyncer`
+- [x] Let bypass all ServiceAccounts by default field (`.spec.bypassAllServiceAccounts: "true"`)
+- [x] Ability to choose the git push error default behavior
+- [x] Ability to bind a RemoteUser from another namespace
 
 ### [v0.8](https://github.com/syngit-org/syngit/releases/tag/v0.8.0)
 - [x] Add the Flux HelmRelease provider
