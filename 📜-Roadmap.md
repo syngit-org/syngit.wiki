@@ -2,8 +2,6 @@ All the points are listed in the priority order (top is the most important).
 
 ## Features that will be implemented
 
-- [ ] Create ClusterWideRemoteSyncer
-- [ ] SOPS provider
 - [ ] Add the Flux Kustomize provider
 
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
@@ -25,6 +23,11 @@ All the points are listed in the priority order (top is the most important).
 - [ ] Initiate the `remotesyncer-from-git` project: a cli that get the data from the git repo to output a `RemoteSyncer` that the exact same resources
 
 ## Released versions
+
+### [v0.9](https://github.com/syngit-org/syngit/releases/tag/v0.9.1)
+
+- [x] Create ClusterWideRemoteSyncer
+- [x] SOPS provider
 
 ### [v0.8](https://github.com/syngit-org/syngit/releases/tag/v0.8.0)
 - [x] Add the Flux HelmRelease provider
