@@ -8,13 +8,13 @@ All the points are listed in the priority order (top is the most important).
 
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
 - [ ] Installation : add support for RAW manifest installation & kustomize installation
-- [ ] Retry when failed to push because of a locked mutex
+- [ ] Add HA installation
 - [ ] Support for ssh connection
-- [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
 - [ ] Handle dynamic webhook deletion when syngit is uninstalled (add the webhook to the application’s lifecycle)
 
 ## Features that needs more discussion
 
+- [ ] Path specifier : centralized config to configure the repoPath with a fine-grained object scope
 - [ ] Resources with the `syngit.io/scoped: "true"` are automatically added to a `RemoteSyncer` managed by Syngit.
 - [ ] Push the ServiceAccounts mutations to git **as** the user who has initiated the request
 - [ ] Commit indexer: save commits in the controller's PVC that can be useful in case of git server disconnection
