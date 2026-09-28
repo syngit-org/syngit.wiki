@@ -4,8 +4,9 @@ All the points are listed in the priority order (top is the most important).
 
 - [ ] Auto-convert [Scale](https://kubernetes.io/docs/reference/kubernetes-api/definitions/scale-v1-autoscaling/) object to replication mutation
 - [ ] Add the Flux Kustomize provider
-- [ ] Commits aggregation
+- [ ] Leverage `managedFields` to avoid specifying `excludedFields`
 
+- [ ] Commits aggregation
 - [ ] Add the associated `RemoteUserBinding` in the status of the `RemoteUser`
 - [ ] Installation : add support for RAW manifest installation & kustomize installation
 - [ ] Add HA installation
